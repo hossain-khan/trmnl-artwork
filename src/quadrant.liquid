@@ -1,36 +1,54 @@
 {% comment %}
   ============================================================================
-  QUADRANT.LIQUID - Quarter-size Postcard Layout (400x240)
-  ============================================================================
-  Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
-  Mashup Slot: One quarter of a 2x2 mashup (or cell in a 3x3 fluid mashup)
-  Usable Content Height: ~144px on OG (400px wide)
-
-  View Adaptation Strategy (Section 15 of Template Guide):
-  - Pick the ONE most important metric and display it clearly.
-  - Ruthlessly cut secondary metrics, long descriptions, and legends.
-  - Framework 3.4 automatically renders `.title_bar` in compact mode inside
-    mashup views.
+  QUADRANT VIEW (400x240 OG / ~144px usable height)
+  Compact postcard — prioritizes the artwork with crisp title & artist.
   ============================================================================
 {% endcomment %}
+<div class="layout layout--col h--full w--full gap--none">
+  {% if has_artwork %}
+    {% if layout_style == 'minimalist' %}
+      <div class="relative h--full w--full w--min-0 flex flex--center">
+        <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
+        {% if show_details %}
+        <div class="absolute bottom--1 left--1 z--2 px--2 py--1 w--max-60 bg--canvas outline rounded">
+          <span class="label label--small text--black" data-clamp="1">{{ artwork_title }}</span>
+        </div>
+        {% endif %}
+      </div>
 
-<div class="layout layout--col layout--center gap--xsmall lg:gap--small">
-  {% if has_data %}
-  {% assign hero_val = value | default: "42" | append: "" %}
-  {% assign hero_len = hero_val | size %}
+    {% elsif layout_style == 'museum_placard' %}
+      <div class="flex flex--col gap--xsmall h--full w--full w--min-0">
+        <div class="h--[64cqh] w--full w--min-0 flex flex--center bg--gray-75 rounded p--1">
+          <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
+        </div>
+        <div class="flex flex--col flex--left text--left gap--none w--full w--min-0">
+          <span class="label label--base text--black text--left" data-clamp="1">{{ artwork_title }}</span>
+          <span class="label label--small text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}{% if artwork_date != blank %} · {{ artwork_date }}{% endif %}</span>
+        </div>
+      </div>
 
-  <div class="flex flex--col flex--center gap--xsmall lg:gap--small text--center w--full w--max-full w--min-0">
-    <span class="value {% if hero_len > 10 %}value--small md:value--base lg:value--large portrait:value--xsmall md:portrait:value--xsmall lg:portrait:value--small{% elsif hero_len > 5 %}value--base md:value--large lg:value--xlarge portrait:value--small md:portrait:value--small lg:portrait:value--base{% else %}value--large md:value--xlarge lg:value--xxxlarge{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
-      {{ hero_val }}
-    </span>
-    <span class="label lg:label--large" data-clamp="2" data-clamp-lg="2">
-      {{ title | default: "Quick Stats" }}
-    </span>
-  </div>
-
+    {% else %}
+      <div class="grid grid--cols-12 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--small h--full w--full w--min-0">
+        <div class="col--span-6 portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 h--full portrait:h--[54cqh] w--full w--min-0 flex flex--center p--1 bg--gray-75 rounded">
+          <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
+        </div>
+        <div class="col--span-6 portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 h--full portrait:h--auto w--full w--min-0 flex flex--col flex--between flex--left text--left py--1">
+          <div class="flex flex--col flex--left text--left gap--xsmall w--full w--min-0">
+            <span class="label label--small label--inverted">{{ museum_badge }}</span>
+            <span class="title title--small text--left" data-clamp="2">{{ artwork_title }}</span>
+          </div>
+          <div class="flex flex--col flex--left text--left gap--none w--full w--min-0">
+            <span class="label label--small text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}</span>
+            {% if artwork_date != blank %}
+            <span class="label label--small text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_date }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
   {% else %}
-    {% render "error_state", size: "quadrant" %}
+    {% render "empty_state", size: "quadrant" %}
   {% endif %}
 </div>
 
-{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title %}
+{% render "museum_title_bar", show_title_bar: show_title_bar, icon: plugin_icon_data_uri, museum: artwork_museum, caption: instance_caption %}

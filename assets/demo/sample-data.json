@@ -1,12 +1,24 @@
 {
-  "has_data": true,
-  "title": "Example Value",
-  "value": 42,
-  "status": "success",
-  "status_label": "Online",
-  "status_description": "All systems operational and reporting on schedule.",
-  "metadata": "Updated 2m ago",
-  "detail_1": "100",
-  "detail_2": "50",
-  "detail_3": "75"
+  "id": "cma:152506",
+  "source": "cma",
+  "sourceId": "152506",
+  "title": "Poem by Minamoto no Muneyuki from the series One Hundred Poems by One Hundred Poets Explained by the Nurse",
+  "artist": "Katsushika Hokusai (Japanese, 1760–1849)",
+  "date": "1835–36",
+  "medium": "Color woodblock print",
+  "department": "Japanese Art",
+  "culture": "Japan, Edo period (1615–1868)",
+  "museumName": "The Cleveland Museum of Art",
+  "sourceUrl": "https://clevelandart.org/art/1985.327",
+  "attribution": "CC0 Public Domain — The Cleveland Museum of Art",
+  "image": {
+    "width": 900,
+    "height": 626,
+    "bytes": 296013,
+    "contentType": "image/jpeg",
+    "orientation": "landscape",
+    "aspectRatio": 1.44,
+    "closestAspectRatio": "3:2"
+  },
+  "imageUrl": "https://artwork.gohk.xyz/api/v1/images/cma/152506"
 }

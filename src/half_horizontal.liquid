@@ -1,48 +1,66 @@
 {% comment %}
   ============================================================================
-  HALF_HORIZONTAL.LIQUID - Half-size Horizontal Banner (800x240)
-  ============================================================================
-  Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
-  Mashup Slot: Top or bottom half of a 1Tx1B stacked mashup
-  Usable Content Height: ~144px on OG (wide and shallow banner)
-
-  View Adaptation Strategy (Section 15 of Template Guide):
-  - Very wide (800px), very shallow (~144px height).
-  - Columnize everything horizontally using `grid` with `col--span-{N}` or
-    `grid--cols-{N}`. Avoid vertical stacking so content does not overflow.
+  HALF HORIZONTAL VIEW (800x240 OG / ~144px usable height)
+  Wide, shallow strip — columnized horizontally across all gallery styles.
   ============================================================================
 {% endcomment %}
+<div class="layout layout--col h--full w--full gap--none">
+  {% if has_artwork %}
+    {% if layout_style == 'minimalist' %}
+      <div class="relative h--full w--full w--min-0 flex flex--center">
+        <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
+        {% if show_details %}
+        <div class="absolute bottom--2 left--2 z--2 px--2 py--1 w--max-60 bg--canvas outline rounded flex flex--col gap--none">
+          <span class="label label--small text--black" data-clamp="1">{{ artwork_title }}</span>
+          <span class="label label--small text--gray-30 1bit:text--black" data-clamp="1">{{ artwork_artist }}</span>
+        </div>
+        {% endif %}
+      </div>
 
-<div class="layout layout--row gap--medium">
-  {% if has_data %}
-  {% assign hero_val = value | default: "42" | append: "" %}
-  {% assign hero_len = hero_val | size %}
+    {% elsif layout_style == 'museum_placard' %}
+      <div class="grid grid--cols-12 gap--small h--full w--full w--min-0">
+        <div class="col--span-7 h--full w--full w--min-0 flex flex--center p--1 bg--gray-75 rounded">
+          <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
+        </div>
+        <div class="col--span-5 h--full w--full w--min-0 flex flex--col flex--between flex--left text--left p--2 outline rounded bg--white">
+          <div class="flex flex--col flex--left text--left gap--xsmall w--full w--min-0">
+            <span class="title {{ compact_title_size }} text--left" data-clamp="2">{{ artwork_title }}</span>
+            <span class="label label--small lg:label--base text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}</span>
+          </div>
+          <div class="flex flex--row flex--between flex--center-y gap--xsmall w--full">
+            <span class="label label--small label--inverted">{{ museum_badge }}</span>
+            {% if artwork_date != blank %}
+            <span class="label label--small text--gray-20 1bit:text--black" data-clamp="1">{{ artwork_date }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
 
-  {% comment %}
-    12-column proportional Grid split:
-    - Left 5 columns: Hero metric
-    - Right 7 columns: 3 side-by-side detail items
-  {% endcomment %}
-  <div class="grid portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--medium w--full w--min-0">
-    <div class="col--span-5 flex flex--col flex--center-y gap--xsmall w--full w--max-full w--min-0">
-      <span class="value {% if hero_len > 10 %}value--small md:value--base lg:value--large{% elsif hero_len > 5 %}value--base md:value--large lg:value--xlarge{% else %}value--large md:value--xlarge lg:value--xxxlarge{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
-        {{ hero_val }}
-      </span>
-      <span class="title title--small lg:title--large" data-clamp="2">
-        {{ title | default: "Example Value" }}
-      </span>
-    </div>
-
-    <div class="col--span-7 grid grid--cols-3 gap--small lg:gap--medium w--full w--min-0">
-      {% render "metric_item", value: detail_1, label: "Metric 1" %}
-      {% render "metric_item", value: detail_2, label: "Metric 2" %}
-      {% render "metric_item", value: detail_3, label: "Metric 3" %}
-    </div>
-  </div>
-
+    {% else %}
+      <div class="grid grid--cols-12 gap--medium h--full w--full w--min-0">
+        <div class="col--span-5 h--full w--full w--min-0 flex flex--center p--1 bg--gray-75 rounded">
+          <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
+        </div>
+        <div class="col--span-7 h--full w--full w--min-0 flex flex--col flex--between flex--left text--left p--2 outline rounded bg--white">
+          <div class="flex flex--col flex--left text--left gap--xsmall w--full w--min-0">
+            <div class="flex flex--row flex--between flex--center-y gap--xsmall w--full">
+              <span class="label label--small label--inverted">{{ museum_badge }}</span>
+              {% if artwork_date != blank %}
+              <span class="label label--small text--gray-20 1bit:text--black" data-clamp="1">{{ artwork_date }}</span>
+              {% endif %}
+            </div>
+            <span class="title {{ compact_title_size }} text--left" data-clamp="2">{{ artwork_title }}</span>
+            <span class="label label--small lg:label--base text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}</span>
+          </div>
+          {% if show_details and artwork_medium != blank %}
+          <span class="label label--small text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_medium }}</span>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
   {% else %}
-    {% render "error_state", size: "half_horizontal" %}
+    {% render "empty_state", size: "half_horizontal" %}
   {% endif %}
 </div>
 
-{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: resolved_instance %}
+{% render "museum_title_bar", show_title_bar: show_title_bar, icon: plugin_icon_data_uri, museum: artwork_museum, caption: instance_caption %}
