@@ -1,94 +1,78 @@
-# ============================================================================
-# TRMNL Private Plugin Configuration (src/settings.yml)
-# ============================================================================
 ---
-name: Daily Museum Artwork
-description: Daily art from world museums
-recipe_overview: |
-  Daily Museum Artwork turns your TRMNL ePaper display into an adaptive, modern, gallery-grade daily art showcase. Each day, the plugin displays a curated public-domain masterpiece from world-renowned museum collections—including The Metropolitan Museum of Art, The Cleveland Museum of Art, and the Victoria and Albert Museum—rendered with crisp Floyd-Steinberg dithering for e-ink clarity.
-
-  Designed for the best possible static UI experience alongside the artwork itself, you can tailor the presentation to your space with three configurable gallery layouts: Gallery Split (artwork paired with a clean curatorial placard), Museum Placard (large framed print with a bottom caption strip), and Minimalist (full-frame artwork with an optional corner label). Fine-tune museum selection, preferred landscape or portrait orientation, contain or cover image fit, curatorial details, and the bottom title bar across every TRMNL device, mashup size, and orientation. Recommended refresh interval: 6 to 24 hours.
-framework_version: latest
-
-# Live daily artwork microservice (strict daily rotation per UTC date)
 strategy: polling
-refresh_interval: 360
-
-polling_url: "https://artwork.gohk.xyz/api/v1/daily?source={{ museum_source | default: 'all' }}&orientation={{ image_orientation | default: 'any' }}"
-polling_verb: get
-polling_headers: ""
-polling_body: ""
-
 no_screen_padding: 'no'
 dark_mode: 'no'
-
+static_data: ''
+polling_verb: get
+framework_version: latest
+serverless_language: ''
+refresh_interval_floor: ''
+polling_url: 'https://artwork.gohk.xyz/api/v1/daily?source={{ museum_source | default: ''all'' }}&orientation={{ image_orientation | default: ''any'' }}'
+polling_headers:
+polling_body:
+id: 567485
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
 custom_fields:
-  - keyname: about
-    name: About This Plugin
-    field_type: author_bio
-    category: art
-    description: >-
-      Displays a curated public-domain daily artwork from world museums
-      (The Met, Cleveland Museum of Art, Victoria and Albert Museum) with
-      configurable gallery layouts (Gallery Split, Museum Placard, Minimalist).
-      Recommended refresh interval: 6 to 24 hours.
-    github_url: https://github.com/hossain-khan/trmnl-artwork
-    learn_more_url: https://artwork.gohk.xyz/openapi.json
-
-  - keyname: museum_source
-    field_type: select
-    name: Museum Collection
-    description: Choose a specific museum or rotate across all collections daily
-    default: all
-    optional: true
-    options:
-      - All Museums: all
-      - The Metropolitan Museum of Art: met
-      - The Cleveland Museum of Art: cma
-      - Victoria and Albert Museum: vam
-
-  - keyname: layout_style
-    field_type: select
-    name: Gallery Layout Style
-    description: Choose how the artwork and museum placard are arranged on screen
-    default: gallery_split
-    optional: true
-    options:
-      - Gallery Split (Artwork + Placard): gallery_split
-      - Museum Placard (Framed + Caption): museum_placard
-      - Minimalist (Full-Frame Artwork): minimalist
-
-  - keyname: image_orientation
-    field_type: select
-    name: Preferred Artwork Orientation
-    description: Match artwork aspect ratio to your screen orientation
-    default: any
-    optional: true
-    options:
-      - Any Orientation: any
-      - Landscape (Wide Displays): landscape
-      - Portrait (Vertical Displays): portrait
-
-  - keyname: image_fit
-    field_type: select
-    name: Image Fit Mode
-    description: Fit the entire piece without cropping or fill the frame edge-to-edge
-    default: contain
-    optional: true
-    options:
-      - Fit Whole Artwork (No Crop): contain
-      - Fill Frame (Edge-to-Edge Crop): cover
-
-  - keyname: show_details
-    field_type: boolean
-    name: Show Curatorial Details
-    description: Display medium, culture, department, and caption metadata
-    default: true
-    optional: true
-
-  - keyname: show_title_bar
-    field_type: boolean
-    name: Show Bottom Title Bar
-    description: Display the museum attribution bar along the bottom edge
-    default: true
-    optional: true
+- keyname: about
+  name: About This Plugin
+  field_type: author_bio
+  category: art
+  description: 'Displays a curated public-domain daily artwork from world museums (The Met, Cleveland Museum of Art, Victoria and Albert Museum) with configurable gallery layouts (Gallery Split, Museum Placard, Minimalist). Recommended refresh interval: 2x/day (12 hours).'
+  github_url: https://github.com/hossain-khan/trmnl-artwork
+  learn_more_url: https://artwork.gohk.xyz/openapi.json
+- keyname: museum_source
+  field_type: select
+  name: Museum Collection
+  description: Choose a specific museum or rotate across all collections daily
+  default: all
+  optional: true
+  options:
+  - All Museums: all
+  - The Metropolitan Museum of Art: met
+  - The Cleveland Museum of Art: cma
+  - Victoria and Albert Museum: vam
+- keyname: layout_style
+  field_type: select
+  name: Gallery Layout Style
+  description: Choose how the artwork and museum placard are arranged on screen
+  default: gallery_split
+  optional: true
+  options:
+  - Gallery Split (Artwork + Placard): gallery_split
+  - Museum Placard (Framed + Caption): museum_placard
+  - Minimalist (Full-Frame Artwork): minimalist
+- keyname: image_orientation
+  field_type: select
+  name: Preferred Artwork Orientation
+  description: Match artwork aspect ratio to your screen orientation
+  default: any
+  optional: true
+  options:
+  - Any Orientation: any
+  - Landscape (Wide Displays): landscape
+  - Portrait (Vertical Displays): portrait
+- keyname: image_fit
+  field_type: select
+  name: Image Fit Mode
+  description: Fit the entire piece without cropping or fill the frame edge-to-edge
+  default: contain
+  optional: true
+  options:
+  - Fit Whole Artwork (No Crop): contain
+  - Fill Frame (Edge-to-Edge Crop): cover
+- keyname: show_details
+  field_type: boolean
+  name: Show Curatorial Details
+  description: Display medium, culture, department, and caption metadata
+  default: true
+  optional: true
+- keyname: show_title_bar
+  field_type: boolean
+  name: Show Bottom Title Bar
+  description: Display the museum attribution bar along the bottom edge
+  default: true
+  optional: true
+name: Daily Museum Artwork
+description: Daily art from world museums
+refresh_interval: 720
