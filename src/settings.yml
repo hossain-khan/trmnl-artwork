@@ -4,6 +4,10 @@
 ---
 name: Daily Museum Artwork
 description: Daily art from world museums
+recipe_overview: |
+  Daily Museum Artwork turns your TRMNL ePaper display into an adaptive, modern, gallery-grade daily art showcase. Each day, the plugin displays a curated public-domain masterpiece from world-renowned museum collections—including The Metropolitan Museum of Art, The Cleveland Museum of Art, and the Victoria and Albert Museum—rendered with crisp Floyd-Steinberg dithering for e-ink clarity.
+
+  Designed for the best possible static UI experience alongside the artwork itself, you can tailor the presentation to your space with three configurable gallery layouts: Gallery Split (artwork paired with a clean curatorial placard), Museum Placard (large framed print with a bottom caption strip), and Minimalist (full-frame artwork with an optional corner label). Fine-tune museum selection, preferred landscape or portrait orientation, contain or cover image fit, curatorial details, and the bottom title bar across every TRMNL device, mashup size, and orientation. Recommended refresh interval: 6 to 24 hours.
 framework_version: latest
 
 # Live daily artwork microservice (strict daily rotation per UTC date)

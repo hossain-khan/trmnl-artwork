@@ -1,3 +1,17 @@
+# Daily Museum Artwork (`trmnl-artwork`) — Agent Guide
+
+## 0. Plugin Vision & Design Motto
+
+- **Goal & Motto**: Deliver an **adaptive, modern, museum-grade daily artwork experience** on TRMNL ePaper displays—pairing timeless public-domain museum pieces with a **delightful, user-configurable static UI** alongside the artwork itself.
+- **Data Source**: Live microservice at [`https://artwork.gohk.xyz/openapi.json`](https://artwork.gohk.xyz/openapi.json) (`GET /api/v1/daily?source=...&orientation=...`), providing strict daily UTC rotation and R2-cached images from The Met (`met`), Cleveland Museum of Art (`cma`), and Victoria and Albert Museum (`vam`).
+- **Design Bar**:
+  - Every view (`full`, `half_horizontal`, `half_vertical`, `quadrant`) must look intentional and balanced across TRMNL OG (1-bit/2-bit), OG BWRY (4-color), TRMNL X (4-bit), and Frame (6-color), in both landscape and portrait.
+  - Preserve user configurability (`layout_style`: `gallery_split`, `museum_placard`, `minimalist`; `museum_source`, `image_orientation`, `image_fit`, `show_details`, `show_title_bar`).
+  - Keep typography crisp, editorial, and left-aligned on museum placards; never add custom CSS, inline styles, or emojis.
+- **Planned Follow-Ups**: Optional QR code linking to `sourceUrl` (via built-in `qr_code` Liquid filter), custom frame/mat border styles, and marketplace `512×512` icon (`assets/icon.svg` + `assets/icon.png`).
+
+---
+
 # TRMNL Agent Skills & Autonomous Local Workflow
 
 This repository integrates **[`usetrmnl/trmnl-agent-skills`](https://github.com/usetrmnl/trmnl-agent-skills)** and **[`usetrmnl/trmnlp`](https://github.com/usetrmnl/trmnlp)** (`v0.35+`) so AI coding agents (Claude Code, GitHub Copilot, OpenAI Codex, Gemini CLI, Cursor, OpenCode, Antigravity) can build, lint, render, screenshot, and test TRMNL plugins autonomously.
