@@ -18,10 +18,10 @@
 
     {% elsif layout_style == 'museum_placard' %}
       <div class="flex flex--col gap--xsmall h--full w--full w--min-0">
-        <div class="h--[64cqh] w--full w--min-0 flex flex--center bg--gray-75 rounded p--1">
+        <div class="grow h--[0px] w--full w--min-0 flex flex--center bg--gray-75 rounded p--1">
           <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         </div>
-        <div class="flex flex--col flex--left text--left gap--none w--full w--min-0">
+        <div class="no-shrink flex flex--col flex--left text--left gap--none w--full w--min-0">
           <span class="label label--base text--black text--left" data-clamp="1">{{ artwork_title }}</span>
           <span class="label label--small text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}{% if artwork_date != blank %} · {{ artwork_date }}{% endif %}</span>
         </div>
