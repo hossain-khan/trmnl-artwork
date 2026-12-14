@@ -11,7 +11,7 @@
         <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         {% if show_details %}
         <div class="absolute bottom--1 left--1 z--2 px--2 py--1 w--max-60 bg--canvas outline rounded">
-          <span class="label label--small text--black" data-clamp="1">{{ artwork_title }}</span>
+          <span class="label label--small" data-clamp="1">{{ artwork_title }}</span>
         </div>
         {% endif %}
       </div>
@@ -22,7 +22,7 @@
           <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         </div>
         <div class="no-shrink flex flex--col flex--left text--left gap--none w--full w--min-0">
-          <span class="label label--base text--black text--left" data-clamp="1">{{ artwork_title }}</span>
+          <span class="label label--base text--left" data-clamp="1">{{ artwork_title }}</span>
           <span class="label label--small text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}{% if artwork_date != blank %} · {{ artwork_date }}{% endif %}</span>
         </div>
       </div>
