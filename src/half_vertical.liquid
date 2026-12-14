@@ -11,7 +11,7 @@
         <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         {% if show_details %}
         <div class="absolute bottom--2 left--2 z--2 px--2 py--1 w--max-60 bg--canvas outline rounded flex flex--col gap--none">
-          <span class="label label--small text--black" data-clamp="1">{{ artwork_title }}</span>
+          <span class="label label--small" data-clamp="1">{{ artwork_title }}</span>
           <span class="label label--small text--gray-30 1bit:text--black" data-clamp="1">{{ artwork_artist }}</span>
         </div>
         {% endif %}
@@ -19,10 +19,10 @@
 
     {% elsif layout_style == 'museum_placard' %}
       <div class="flex flex--col gap--small h--full w--full w--min-0">
-        <div class="grow h--[0px] w--full w--min-0 flex flex--center p--1 bg--gray-75 rounded">
+        <div class="grow h--[0px] w--full w--min-0 flex flex--center">
           <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         </div>
-        <div class="no-shrink w--full w--min-0 flex flex--col flex--left text--left gap--xsmall p--2 outline rounded bg--white">
+        <div class="no-shrink w--full w--min-0 flex flex--col flex--left text--left gap--xsmall p--2 outline rounded bg--canvas">
           <span class="title {{ compact_title_size }} text--left" data-clamp="2">{{ artwork_title }}</span>
           <span class="label label--small lg:label--base text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}{% if artwork_date != blank %} · {{ artwork_date }}{% endif %}</span>
           {% if show_details and artwork_medium != blank %}
@@ -33,10 +33,10 @@
 
     {% else %}
       <div class="flex flex--col gap--small h--full w--full w--min-0">
-        <div class="grow h--[0px] w--full w--min-0 flex flex--center p--2 bg--gray-75 rounded">
+        <div class="grow h--[0px] w--full w--min-0 flex flex--center">
           <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         </div>
-        <div class="no-shrink w--full w--min-0 flex flex--col flex--left text--left gap--xsmall p--2 outline rounded bg--white">
+        <div class="no-shrink w--full w--min-0 flex flex--col flex--left text--left gap--xsmall p--2 outline rounded bg--canvas">
           <div class="flex flex--row flex--between flex--center-y gap--xsmall w--full">
             <span class="label label--small label--inverted">{{ museum_badge }}</span>
             {% if artwork_date != blank %}

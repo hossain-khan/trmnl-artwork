@@ -119,7 +119,7 @@ RSpec.describe 'Daily Museum Artwork' do
           'department' => '',
           'culture' => '',
           'museumName' => 'The Metropolitan Museum of Art',
-          'imageUrl' => 'https://artwork.gohk.xyz/api/v1/images/cma/152506'
+          'imageUrl' => 'https://artwork.gohk.xyz/api/v1/images/cma/543981'
         },
         fields: {},
         expected_text: 'Water Lilies'
@@ -135,7 +135,7 @@ RSpec.describe 'Daily Museum Artwork' do
           'medium' => 'Color woodblock print; ink and color on handmade paper',
           'culture' => 'Japan, Edo period (1615–1868)',
           'museumName' => 'The Cleveland Museum of Art',
-          'imageUrl' => 'https://artwork.gohk.xyz/api/v1/images/cma/152506'
+          'imageUrl' => 'https://artwork.gohk.xyz/api/v1/images/cma/543981'
         },
         fields: {},
         expected_text: 'Hokusai'
@@ -152,7 +152,7 @@ RSpec.describe 'Daily Museum Artwork' do
           'department' => 'Asian Department',
           'culture' => 'Japan, Edo period',
           'museumName' => 'Victoria and Albert Museum',
-          'imageUrl' => 'https://artwork.gohk.xyz/api/v1/images/cma/152506'
+          'imageUrl' => 'https://artwork.gohk.xyz/api/v1/images/cma/543981'
         },
         fields: { 'layout_style' => 'museum_placard', 'image_fit' => 'cover' },
         expected_text: 'Wave'
@@ -167,7 +167,7 @@ RSpec.describe 'Daily Museum Artwork' do
           'date' => 'ca. 1230–35',
           'medium' => 'Limestone',
           'museumName' => 'The Metropolitan Museum of Art',
-          'imageUrl' => 'https://artwork.gohk.xyz/api/v1/images/met/466379'
+          'imageUrl' => 'https://artwork.gohk.xyz/api/v1/images/met/478561'
         },
         fields: { 'layout_style' => 'minimalist', 'show_details' => 'false', 'show_title_bar' => 'false' },
         expected_text: ''

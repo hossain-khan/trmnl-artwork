@@ -8,7 +8,8 @@
   - Every view (`full`, `half_horizontal`, `half_vertical`, `quadrant`) must look intentional and balanced across TRMNL OG (1-bit/2-bit), OG BWRY (4-color), TRMNL X (4-bit), and Frame (6-color), in both landscape and portrait.
   - Preserve user configurability (`layout_style`: `gallery_split`, `museum_placard`, `minimalist`; `museum_source`, `image_orientation`, `image_fit`, `show_details`, `show_title_bar`).
   - Keep typography crisp, editorial, and left-aligned on museum placards; never add custom CSS, inline styles, or emojis.
-- **Planned Follow-Ups**: Optional QR code linking to `sourceUrl` (via built-in `qr_code` Liquid filter), custom frame/mat border styles, and marketplace `512×512` icon (`assets/icon.svg` + `assets/icon.png`).
+- **Planned Follow-Ups**: Optional QR code linking to `sourceUrl` (via built-in `qr_code` Liquid filter) and custom frame/mat border styles.
+- **Public Showcase (`docs/`)**: The static GitHub Pages site in [`docs/`](docs/index.html) (`https://hossain-khan.github.io/trmnl-artwork/`) showcases live daily pieces and plugin features. Whenever you add/remove museum sources, change `custom_fields` or layout styles in [`src/settings.yml`](src/settings.yml), update the recipe ID/refresh interval, or regenerate [`assets/demo/`](assets/demo/) / [`assets/icon.svg`](assets/icon.svg), **also update [`docs/index.html`](docs/index.html), [`docs/app.js`](docs/app.js) (`SOURCES`), and `docs/assets/`** to keep the public site in sync (following `modern-web-guidance` for any HTML/CSS/JS changes).
 
 ---
 
@@ -44,10 +45,11 @@ trmnl-plugin-template/
 │   └── transform.py.example      # Optional Python serverless transform template
 ├── tests/
 │   └── plugin_spec.rb            # RSpec headless browser tests (`it_behaves_like 'a publishable recipe'`)
-└── assets/
-    ├── icon.svg                  # 512×512 marketplace icon source (SVG)
-    ├── icon.png                  # 512×512 marketplace icon (PNG)
-    └── demo/                     # Sample JSON payload and rendered preview screenshots
+├── assets/
+│   ├── icon.svg                  # 512×512 marketplace icon source (SVG)
+│   ├── icon.png                  # 512×512 marketplace icon (PNG)
+│   └── demo/                     # Sample JSON payload and rendered preview screenshots
+└── docs/                         # GitHub Pages static showcase site (index.html, styles.css, app.js, assets/)
 ```
 
 ## 3. Autonomous Agent Verification Workflow (`./bin/trmnlp`)
