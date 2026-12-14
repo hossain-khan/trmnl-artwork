@@ -22,8 +22,8 @@
           <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         </div>
         <div class="no-shrink flex flex--col flex--left text--left gap--none w--full w--min-0">
-          <span class="label label--base text--left" data-clamp="1">{{ artwork_title }}</span>
-          <span class="label label--small text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}{% if artwork_date != blank %} · {{ artwork_date }}{% endif %}</span>
+          <span class="label label--base lg:label--large text--left" data-clamp="1" data-clamp-lg="2">{{ artwork_title }}</span>
+          <span class="label label--small lg:label--base text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}{% if artwork_date != blank %} · {{ artwork_date }}{% endif %}</span>
         </div>
       </div>
 
@@ -35,12 +35,12 @@
         <div class="col--span-6 portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 h--full portrait:h--auto w--full w--min-0 flex flex--col flex--between flex--left text--left py--1">
           <div class="flex flex--col flex--left text--left gap--xsmall w--full w--min-0">
             <span class="label label--small label--inverted">{{ museum_badge }}</span>
-            <span class="title title--small text--left" data-clamp="2">{{ artwork_title }}</span>
+            <span class="title title--small lg:title--base text--left" data-clamp="2" data-clamp-lg="3">{{ artwork_title }}</span>
           </div>
           <div class="flex flex--col flex--left text--left gap--none w--full w--min-0">
-            <span class="label label--small text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}</span>
+            <span class="label label--small lg:label--base text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}</span>
             {% if artwork_date != blank %}
-            <span class="label label--small text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_date }}</span>
+            <span class="label label--small lg:label--base text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_date }}</span>
             {% endif %}
           </div>
         </div>

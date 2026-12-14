@@ -24,8 +24,11 @@
         </div>
         <div class="col--span-5 h--full w--full w--min-0 flex flex--col flex--between flex--left text--left p--2 outline rounded bg--canvas">
           <div class="flex flex--col flex--left text--left gap--xsmall w--full w--min-0">
-            <span class="title {{ compact_title_size }} text--left" data-clamp="2">{{ artwork_title }}</span>
-            <span class="label label--small lg:label--base text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}</span>
+            <span class="title {{ compact_title_size }} text--left" data-clamp="2" data-clamp-lg="3">{{ artwork_title }}</span>
+            <span class="label label--small lg:label--large text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}</span>
+            {% if show_details and artwork_medium != blank %}
+            <span class="hidden lg:visible label label--base text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_medium }}</span>
+            {% endif %}
           </div>
           <div class="flex flex--row flex--between flex--center-y gap--xsmall w--full">
             <span class="label label--small label--inverted">{{ museum_badge }}</span>
@@ -49,11 +52,20 @@
               <span class="label label--small text--gray-20 1bit:text--black" data-clamp="1">{{ artwork_date }}</span>
               {% endif %}
             </div>
-            <span class="title {{ compact_title_size }} text--left" data-clamp="2">{{ artwork_title }}</span>
-            <span class="label label--small lg:label--base text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}</span>
+            <span class="title {{ compact_title_size }} text--left" data-clamp="2" data-clamp-lg="3">{{ artwork_title }}</span>
+            <span class="label label--small lg:label--large text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}</span>
           </div>
-          {% if show_details and artwork_medium != blank %}
-          <span class="label label--small text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_medium }}</span>
+          {% if show_details %}
+          <div class="flex flex--col flex--left text--left gap--none w--full w--min-0">
+            {% if artwork_medium != blank %}
+            <span class="label label--small lg:label--base text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_medium }}</span>
+            {% endif %}
+            {% if artwork_culture != blank %}
+            <span class="hidden lg:visible label label--small text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_culture }}</span>
+            {% elsif artwork_department != blank %}
+            <span class="hidden lg:visible label label--small text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_department }}</span>
+            {% endif %}
+          </div>
           {% endif %}
         </div>
       </div>
