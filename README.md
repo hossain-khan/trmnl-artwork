@@ -66,8 +66,6 @@ npm run build:frame    # TRMNL Frame (2560x1440, color-6a)
 ## Roadmap / Upcoming Enhancements
 
 - Optional built-in QR code (`qr_code` Liquid filter) linking directly to the museum's `sourceUrl`
-- Configurable frame / gallery mat border styles
-- Custom `512×512` marketplace artwork icon ([`assets/icon.svg`](assets/icon.svg) & [`assets/icon.png`](assets/icon.png))
 
 ## License
 

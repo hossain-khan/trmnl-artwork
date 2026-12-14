@@ -22,7 +22,7 @@
 
     {% elsif layout_style == 'museum_placard' %}
       <div class="flex flex--col gap--small h--full w--full w--min-0">
-        <div class="grow h--[0px] w--full w--min-0 flex flex--center p--1 bg--gray-75 rounded">
+        <div class="grow h--[0px] w--full w--min-0 flex flex--center">
           <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         </div>
         <div class="no-shrink w--full w--min-0 outline rounded px--3 py--2 bg--white grid grid--cols-12 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--small flex--center-y">
@@ -45,7 +45,7 @@
 
     {% else %}
       <div class="grid grid--cols-12 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--medium h--full w--full w--min-0">
-        <div class="col--span-8 portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 h--full portrait:h--[58cqh] w--full w--min-0 flex flex--center p--2 bg--gray-75 rounded">
+        <div class="col--span-8 portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 h--full portrait:h--[58cqh] w--full w--min-0 flex flex--center">
           <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         </div>
         <div class="col--span-4 portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 h--full portrait:h--auto w--full w--min-0 flex flex--col flex--between gap--small p--3 outline rounded bg--white">

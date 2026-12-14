@@ -19,7 +19,7 @@
 
     {% elsif layout_style == 'museum_placard' %}
       <div class="flex flex--col gap--small h--full w--full w--min-0">
-        <div class="grow h--[0px] w--full w--min-0 flex flex--center p--1 bg--gray-75 rounded">
+        <div class="grow h--[0px] w--full w--min-0 flex flex--center">
           <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         </div>
         <div class="no-shrink w--full w--min-0 flex flex--col flex--left text--left gap--xsmall p--2 outline rounded bg--white">
@@ -33,7 +33,7 @@
 
     {% else %}
       <div class="flex flex--col gap--small h--full w--full w--min-0">
-        <div class="grow h--[0px] w--full w--min-0 flex flex--center p--2 bg--gray-75 rounded">
+        <div class="grow h--[0px] w--full w--min-0 flex flex--center">
           <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         </div>
         <div class="no-shrink w--full w--min-0 flex flex--col flex--left text--left gap--xsmall p--2 outline rounded bg--white">
