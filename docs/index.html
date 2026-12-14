@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Daily Museum Artwork — TRMNL ePaper Plugin</title>
+  <meta name="description" content="Adaptive, museum-grade daily public-domain artwork from The Met, Cleveland Museum of Art, and V&amp;A for TRMNL ePaper displays.">
+  <meta property="og:title" content="Daily Museum Artwork for TRMNL">
+  <meta property="og:description" content="Pair timeless public-domain museum masterpieces with a configurable gallery UI on your TRMNL display.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="top">
+        <img src="assets/icon.svg" alt="" class="brand-icon" width="32" height="32">
+        <span class="brand-name">Daily Museum Artwork</span>
+      </a>
+      <nav aria-label="Primary" class="site-nav">
+        <ul class="nav-list">
+          <li><a href="#daily-gallery">Today's Art</a></li>
+          <li><a href="#trmnl-views">Layouts</a></li>
+          <li><a href="#configure">Settings</a></li>
+          <li>
+            <a href="https://trmnl.com/recipes/567485" class="button button--small button--primary" target="_blank" rel="noopener noreferrer">
+              Install Plugin
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">TRMNL Plugin #567485 &middot; Framework 3.4</p>
+          <h1>A quiet, museum-grade art gallery for your ePaper display.</h1>
+          <p class="hero-lead">
+            Curated public-domain masterpieces rotated daily from The Metropolitan Museum of Art,
+            The Cleveland Museum of Art, and the Victoria and Albert Museum—paired with crisp
+            Floyd-Steinberg dithering and configurable gallery placards.
+          </p>
+          <div class="hero-actions">
+            <a href="https://trmnl.com/recipes/567485" class="button button--primary" target="_blank" rel="noopener noreferrer">
+              Install from TRMNL Store
+            </a>
+            <a href="#daily-gallery" class="button button--secondary">
+              Explore Today's Collection
+            </a>
+            <a href="https://github.com/hossain-khan/trmnl-artwork" class="button button--ghost" target="_blank" rel="noopener noreferrer">
+              View on GitHub
+            </a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>Museums</dt>
+              <dd>3 Open Collections</dd>
+            </div>
+            <div>
+              <dt>Rotation</dt>
+              <dd>Daily UTC Curated</dd>
+            </div>
+            <div>
+              <dt>Devices</dt>
+              <dd>OG, BWRY, X &amp; Frame</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-device">
+          <div class="epaper-bezel">
+            <img
+              src="assets/preview-full.png"
+              alt="TRMNL ePaper display showing Katsushika Hokusai woodblock print in Gallery Split layout"
+              width="800"
+              height="480"
+              fetchpriority="high"
+            >
+          </div>
+          <figcaption>
+            Rendered on TRMNL Full View (800&times;480) using Gallery Split &amp; Floyd-Steinberg dithering.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Live Daily Museum Showcase -->
+    <section id="daily-gallery" class="section section--tinted">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Live Daily Feed</p>
+            <h2>Today's Curated Works Across Museums</h2>
+            <p class="section-desc">
+              Fetched live from <a href="https://artwork.gohk.xyz/openapi.json" target="_blank" rel="noopener noreferrer">artwork.gohk.xyz</a>.
+              Every UTC day brings a new public-domain work from each partner collection.
+            </p>
+          </div>
+
+          <div class="controls-bar" role="group" aria-label="Gallery preview controls">
+            <div class="segmented" role="group" aria-label="Preferred artwork orientation">
+              <button type="button" class="seg-btn" data-orientation="any" aria-pressed="true">Any</button>
+              <button type="button" class="seg-btn" data-orientation="landscape" aria-pressed="false">Landscape</button>
+              <button type="button" class="seg-btn" data-orientation="portrait" aria-pressed="false">Portrait</button>
+            </div>
+            <button type="button" class="button button--small button--secondary" id="epaper-toggle" aria-pressed="false">
+              ePaper Tone: Off
+            </button>
+          </div>
+        </div>
+
+        <p class="sr-only" id="gallery-status" aria-live="polite"></p>
+
+        <div class="museum-grid" id="museum-grid">
+          <!-- The Met -->
+          <article class="museum-card" data-source="met">
+            <div class="card-meta-top">
+              <span class="badge">THE MET</span>
+              <span class="card-date" data-field="date">Loading&hellip;</span>
+            </div>
+            <figure class="card-frame">
+              <img
+                src="assets/preview-full.png"
+                alt="Loading today's artwork from The Metropolitan Museum of Art"
+                width="800"
+                height="600"
+                data-field="image"
+              >
+            </figure>
+            <div class="card-body">
+              <h3 data-field="title">The Metropolitan Museum of Art</h3>
+              <p class="card-artist" data-field="artist">Fetching daily piece&hellip;</p>
+              <p class="card-medium" data-field="medium"></p>
+            </div>
+            <div class="card-footer">
+              <span class="card-museum" data-field="museumName">The Metropolitan Museum of Art</span>
+              <a href="https://www.metmuseum.org/" class="card-link" data-field="sourceUrl" target="_blank" rel="noopener noreferrer">
+                Museum Record &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Cleveland Museum of Art -->
+          <article class="museum-card" data-source="cma">
+            <div class="card-meta-top">
+              <span class="badge">CMA</span>
+              <span class="card-date" data-field="date">1835&ndash;36</span>
+            </div>
+            <figure class="card-frame">
+              <img
+                src="https://artwork.gohk.xyz/api/v1/images/cma/152506"
+                alt="Poem by Minamoto no Muneyuki by Katsushika Hokusai"
+                width="900"
+                height="626"
+                data-field="image"
+              >
+            </figure>
+            <div class="card-body">
+              <h3 data-field="title">Poem by Minamoto no Muneyuki from the series One Hundred Poems by One Hundred Poets Explained by the Nurse</h3>
+              <p class="card-artist" data-field="artist">Katsushika Hokusai (Japanese, 1760&ndash;1849)</p>
+              <p class="card-medium" data-field="medium">Color woodblock print &middot; Japanese Art</p>
+            </div>
+            <div class="card-footer">
+              <span class="card-museum" data-field="museumName">The Cleveland Museum of Art</span>
+              <a href="https://clevelandart.org/art/1985.327" class="card-link" data-field="sourceUrl" target="_blank" rel="noopener noreferrer">
+                Museum Record &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Victoria and Albert Museum -->
+          <article class="museum-card" data-source="vam">
+            <div class="card-meta-top">
+              <span class="badge">V&amp;A</span>
+              <span class="card-date" data-field="date">Loading&hellip;</span>
+            </div>
+            <figure class="card-frame">
+              <img
+                src="assets/preview-half-vertical.png"
+                alt="Loading today's artwork from Victoria and Albert Museum"
+                width="400"
+                height="480"
+                data-field="image"
+              >
+            </figure>
+            <div class="card-body">
+              <h3 data-field="title">Victoria and Albert Museum</h3>
+              <p class="card-artist" data-field="artist">Fetching daily piece&hellip;</p>
+              <p class="card-medium" data-field="medium"></p>
+            </div>
+            <div class="card-footer">
+              <span class="card-museum" data-field="museumName">Victoria and Albert Museum</span>
+              <a href="https://collections.vam.ac.uk/" class="card-link" data-field="sourceUrl" target="_blank" rel="noopener noreferrer">
+                Museum Record &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRMNL Views & Layouts -->
+    <section id="trmnl-views" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Adaptive ePaper Templates</p>
+            <h2>Every TRMNL Mashup View, Thoughtfully Framed</h2>
+            <p class="section-desc">
+              Tested across TRMNL OG (1-bit/2-bit), OG BWRY (4-color), TRMNL X (4-bit grayscale), and Frame (6-color)
+              in both landscape and portrait orientations.
+            </p>
+          </div>
+        </div>
+
+        <div class="views-grid">
+          <figure class="view-card">
+            <div class="epaper-bezel epaper-bezel--compact">
+              <img src="assets/preview-half-horizontal.png" alt="Half Horizontal TRMNL view preview (800 by 240 pixels)" width="800" height="240" loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Half Horizontal (800&times;240)</strong>
+              <span>Wide strip with framed print and concise curatorial placard.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="view-card">
+            <div class="epaper-bezel epaper-bezel--compact">
+              <img src="assets/preview-half-vertical.png" alt="Half Vertical TRMNL view preview (400 by 480 pixels)" width="400" height="480" loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Half Vertical (400&times;480)</strong>
+              <span>Tall museum poster pairing artwork above curatorial metadata.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="view-card">
+            <div class="epaper-bezel epaper-bezel--compact">
+              <img src="assets/preview-quadrant.png" alt="Quadrant TRMNL view preview (400 by 240 pixels)" width="400" height="240" loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Quadrant (400&times;240)</strong>
+              <span>Compact gallery postcard that stacks cleanly on portrait tiles.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Configurable Settings -->
+    <section id="configure" class="section section--tinted">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">User-Configurable Gallery</p>
+            <h2>Tailored to Your Wall, Frame &amp; Reading Style</h2>
+          </div>
+        </div>
+
+        <ul class="features-grid">
+          <li class="feature-card">
+            <h3>3 Gallery Layout Styles</h3>
+            <p>Switch between <strong>Gallery Split</strong> (artwork + placard), <strong>Museum Placard</strong> (framed + bottom caption), or <strong>Minimalist</strong> (full-frame focus).</p>
+          </li>
+          <li class="feature-card">
+            <h3>Collection &amp; Orientation Pinning</h3>
+            <p>Rotate across all three museums daily or pin The Met, CMA, or V&amp;A. Match landscape or portrait works to your mounted display.</p>
+          </li>
+          <li class="feature-card">
+            <h3>Fit Mode &amp; Metadata Toggles</h3>
+            <p>Choose no-crop <code>contain</code> or edge-to-edge <code>cover</code>, and toggle curatorial details or the bottom museum attribution bar.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section cta-band">
+      <div class="container cta-inner">
+        <div>
+          <h2>Bring museum-grade public-domain art to your TRMNL.</h2>
+          <p>Install the official recipe in seconds—recommended refresh interval is 2&times;/day (every 12 hours).</p>
+        </div>
+        <div class="hero-actions">
+          <a href="https://trmnl.com/recipes/567485" class="button button--primary" target="_blank" rel="noopener noreferrer">
+            Install on TRMNL Store
+          </a>
+          <a href="https://artwork.gohk.xyz/openapi.json" class="button button--secondary" target="_blank" rel="noopener noreferrer">
+            OpenAPI Spec
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Public-domain (CC0 / Open Access) artworks via The Met, CMA &amp; V&amp;A.
+        Plugin open-sourced under the <a href="https://github.com/hossain-khan/trmnl-artwork/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+      </p>
+      <p>
+        <a href="https://github.com/hossain-khan/trmnl-artwork" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        &middot;
+        <a href="https://trmnl.com/recipes/567485" target="_blank" rel="noopener noreferrer">TRMNL Recipe #567485</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
