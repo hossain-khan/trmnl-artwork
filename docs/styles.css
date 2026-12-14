@@ -159,7 +159,7 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.6875rem 1.25rem;
+  padding: 0.625rem 1.05rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   font-family: inherit;
@@ -411,6 +411,8 @@ h3 {
 
 .card-frame {
   margin: 0;
+  inline-size: 100%;
+  min-inline-size: 0;
   aspect-ratio: 4 / 3;
   background-color: var(--bg-tinted);
   border: 1px solid var(--border);
@@ -422,10 +424,8 @@ h3 {
 }
 
 .card-frame img {
-  max-block-size: 100%;
-  max-inline-size: 100%;
-  inline-size: auto;
-  block-size: auto;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: contain;
   transition: filter 200ms ease;
 }
@@ -500,14 +500,15 @@ h3 {
 }
 
 .epaper-bezel--compact {
+  inline-size: 100%;
   aspect-ratio: 4 / 3;
   display: grid;
   place-items: center;
 }
 
 .epaper-bezel--compact img {
-  max-block-size: 100%;
-  inline-size: auto;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: contain;
 }
 
