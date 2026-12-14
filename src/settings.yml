@@ -20,7 +20,8 @@ custom_fields:
   category: art
   description: 'Displays a curated public-domain daily artwork from world museums (The Met, Cleveland Museum of Art, Victoria and Albert Museum) with configurable gallery layouts (Gallery Split, Museum Placard, Minimalist). Recommended refresh interval: 2x/day (12 hours).'
   github_url: https://github.com/hossain-khan/trmnl-artwork
-  learn_more_url: https://artwork.gohk.xyz/openapi.json
+  learn_more_url: https://hossain-khan.github.io/trmnl-artwork/
+  email_address: trmnl@hossain.dev
 - keyname: museum_source
   field_type: select
   name: Museum Collection
