@@ -11,7 +11,7 @@ RSpec.describe 'Daily Museum Artwork' do
 
   let(:mocks) do
     {
-      %r{\Ahttps://artwork\.gohk\.xyz/api/v1/daily} => {
+      %r{\Ahttps://artwork\.trmnl\.us/api/v1/daily} => {
         json: sample_data
       }
     }
