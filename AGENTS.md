@@ -3,7 +3,7 @@
 ## 0. Plugin Vision & Design Motto
 
 - **Goal & Motto**: Deliver an **adaptive, modern, museum-grade daily artwork experience** on TRMNL ePaper displays—pairing timeless public-domain museum pieces with a **delightful, user-configurable static UI** alongside the artwork itself.
-- **Data Source**: Live microservice at [`https://artwork.gohk.xyz/openapi.json`](https://artwork.gohk.xyz/openapi.json) (`GET /api/v1/daily?source=...&orientation=...`), providing strict daily UTC rotation and R2-cached images from The Met (`met`), Cleveland Museum of Art (`cma`), and Victoria and Albert Museum (`vam`).
+- **Data Source**: Live microservice at [`https://artwork.trmnl.us/openapi.json`](https://artwork.trmnl.us/openapi.json) (`GET /api/v1/daily?source=...&orientation=...`), providing strict daily UTC rotation and R2-cached images from The Met (`met`), Cleveland Museum of Art (`cma`), and Victoria and Albert Museum (`vam`).
 - **Design Bar**:
   - Every view (`full`, `half_horizontal`, `half_vertical`, `quadrant`) must look intentional and balanced across TRMNL OG (1-bit/2-bit), OG BWRY (4-color), TRMNL X (4-bit), and Frame (6-color), in both landscape and portrait.
   - Preserve user configurability (`layout_style`: `gallery_split`, `museum_placard`, `minimalist`; `museum_source`, `image_orientation`, `image_fit`, `show_details`, `show_title_bar`).

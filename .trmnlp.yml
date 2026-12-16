@@ -33,7 +33,7 @@ variables:
     orientation: "landscape"
     aspectRatio: 1.44
     closestAspectRatio: "3:2"
-  imageUrl: "https://artwork.gohk.xyz/api/v1/images/cma/543981"
+  imageUrl: "https://artwork.trmnl.us/api/v1/images/cma/543981"
   trmnl:
     plugin_settings:
       instance_name: "Daily Museum Artwork"

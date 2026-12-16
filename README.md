@@ -8,7 +8,7 @@ While showing daily museum art isn't a new idea, this plugin focuses on deliveri
 
 ## Powered by Open-Access Daily Art API
 
-Data and cached public-domain images are served by [`artwork.gohk.xyz`](https://artwork.gohk.xyz/openapi.json) using strict daily rotation (one curated masterpiece per UTC day):
+Data and cached public-domain images are served by [`artwork.trmnl.us`](https://artwork.trmnl.us/openapi.json) using strict daily rotation (one curated masterpiece per UTC day):
 
 - **The Metropolitan Museum of Art** (`met`)
 - **The Cleveland Museum of Art** (`cma`)

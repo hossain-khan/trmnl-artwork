@@ -1,4 +1,4 @@
-const API_BASE = "https://artwork.gohk.xyz/api/v1/daily";
+const API_BASE = "https://artwork.trmnl.us/api/v1/daily";
 const SOURCES = ["met", "cma", "vam"];
 
 const museumGrid = document.getElementById("museum-grid");
