@@ -2,7 +2,7 @@
   "schema_version": 1,
   "title": "Daily Museum Artwork — Layout Render Audit",
   "updated_at": "2026-12-16",
-  "audited_commit": "7afe61a",
+  "audited_commit": "e76d30a",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -79,50 +79,7 @@
       "description": "Minimalist layout with show_details=false and show_title_bar=false."
     }
   },
-  "findings": {
-    "frame_under_scaled": {
-      "severity": "warning",
-      "title": "Frame renders typography and placards at OG scale on a huge canvas",
-      "description": "On TRMNL Frame (2560×1440 landscape / 1440×2560 portrait), headings, placard labels, title bar copy and fallback messages render at the md/OG scale, appearing tiny relative to the panel with large unused space.",
-      "fix": "Branch in Liquid on trmnl.device.model == \"frame\" (or trmnl.device.width) to promote title/label/description sizes and padding/spacing for Frame, since md: also targets OG and lg: targets TRMNL X and there is no frame: or xl: prefix. Verify all four views in landscape and portrait on Frame."
-    },
-    "portrait_half_vertical_image_gap": {
-      "severity": "warning",
-      "title": "Artwork floats in tall portrait half-vertical band",
-      "description": "In portrait orientation the half_vertical slot is narrow and very tall. With image--contain the width-limited artwork is centered inside the grow area, leaving large empty bands above and below it.",
-      "fix": "Constrain the portrait image band (for example replace the unbounded grow with a capped portrait height or portrait:h--auto around a sized image) and verify landscape/portrait artworks in half_vertical on OG and TRMNL X."
-    },
-    "portrait_full_artwork_gap": {
-      "severity": "warning",
-      "title": "Portrait full leaves a gap between artwork and placard",
-      "description": "In gallery_split full portrait the artwork band uses portrait:h--[58cqh] and a contained image centers inside it; wide artworks end up shorter than the band, leaving a conspicuous blank gap above the placard card.",
-      "fix": "Tune the portrait artwork band (use grow h--[0px] like half_vertical or a smaller portrait height) so the contained image and placard sit closer together; verify minimal and long_text across all devices."
-    },
-    "gallery_split_sparse_placard_gap": {
-      "severity": "warning",
-      "title": "Sparse metadata leaves gallery_split placards mostly empty",
-      "description": "With gallery_split and minimal metadata (no medium, culture or department), full and half_horizontal placards stretch to full height with flex--between, leaving a large empty area below the title/artist and an empty divider rule from the details block.",
-      "fix": "Only render the details block and divider when metadata fields exist, and let sparse placards size to content or distribute a compact block instead of stretching across the full height; verify minimal in full and half_horizontal."
-    },
-    "long_text_clamped_compact_views": {
-      "severity": "warning",
-      "title": "Long metadata clamps with ellipsis where space remains",
-      "description": "The long_text title, artist or medium clamp with ellipses in compact views and OG portrait full (two-line title clamps and one-line artist/medium clamps) even though the placard has unused space.",
-      "fix": "Allow extra lines or a smaller responsive title/label step where space exists (tune data-clamp, data-clamp-lg and data-clamp-portrait) and drop lower-priority metadata before truncating the title/artist; verify long_text across OG, TRMNL X and Frame."
-    },
-    "dense_portrait_title_clamp": {
-      "severity": "warning",
-      "title": "Dense museum_placard title clamps in narrow OG portrait views",
-      "description": "In the dense museum_placard scenario, \"The Great Wave off Kanagawa\" truncates with an ellipsis in OG portrait half_horizontal (two-line clamp) and OG portrait quadrant (one-line clamp) despite unused vertical space.",
-      "fix": "Allow an extra title line or step down one title/label size in compact portrait views using normal responsive classes and data-clamp-portrait; verify dense on OG and TRMNL X."
-    },
-    "portrait_narrow_title_bar_truncated": {
-      "severity": "warning",
-      "title": "Museum name truncates in narrow portrait title bars",
-      "description": "In OG portrait half_vertical and quadrant the title bar is narrow enough that the museum name (\"The Cleveland Museum of Art\", \"The Metropolitan Museum of Art\", \"Victoria and Albert Museum\") clips with an ellipsis.",
-      "fix": "Use a shorter museum badge/name in the title bar for narrow portrait views via a Liquid condition on view/orientation or device width, or omit the date caption there; verify portrait half_vertical and quadrant across scenarios."
-    }
-  },
+  "findings": {},
   "renderings": [
     {
       "id": "empty-og_png-landscape-full",
@@ -133,7 +90,7 @@
       "image": "tests/images/empty-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Centered Gallery Unavailable fallback with clear DAILY ARTWORK hierarchy and retry copy."
+      "assessment": "Centered Gallery Unavailable fallback with clear DAILY ARTWORK hierarchy and readable retry copy."
     },
     {
       "id": "empty-og_png-landscape-half_horizontal",
@@ -144,7 +101,7 @@
       "image": "tests/images/empty-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Fallback label and Gallery Unavailable copy center cleanly beside each other."
+      "assessment": "Fallback label and Gallery Unavailable copy center side-by-side within the strip."
     },
     {
       "id": "empty-og_png-landscape-half_vertical",
@@ -155,7 +112,7 @@
       "image": "tests/images/empty-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Fallback label, title and retry note are centered in the tall slot; layout is intact."
+      "assessment": "Fallback label, title and retry note center cleanly in the tall slot."
     },
     {
       "id": "empty-og_png-landscape-quadrant",
@@ -166,7 +123,7 @@
       "image": "tests/images/empty-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact fallback shows GALLERY, Unavailable and retry note cleanly."
+      "assessment": "Compact GALLERY / Unavailable / Retrying soon fallback fits the quadrant."
     },
     {
       "id": "empty-og_png-portrait-full",
@@ -177,7 +134,7 @@
       "image": "tests/images/empty-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Centered Gallery Unavailable fallback with clear DAILY ARTWORK hierarchy and retry copy."
+      "assessment": "Centered Gallery Unavailable fallback fits portrait height cleanly with readable retry copy."
     },
     {
       "id": "empty-og_png-portrait-half_horizontal",
@@ -188,7 +145,7 @@
       "image": "tests/images/empty-og_png-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Fallback label and Gallery Unavailable copy center cleanly beside each other."
+      "assessment": "Fallback copy centers cleanly in the portrait half-horizontal slot."
     },
     {
       "id": "empty-og_png-portrait-half_vertical",
@@ -197,11 +154,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Fallback label, title and retry note are centered in the tall slot; layout is intact. Title bar museum name truncates in the narrow portrait slot."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Fallback copy fits the tall narrow slot; short CMA title bar avoids truncation."
     },
     {
       "id": "empty-og_png-portrait-quadrant",
@@ -210,11 +165,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/empty-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Compact fallback shows GALLERY, Unavailable and retry note cleanly. Title bar museum name truncates in the narrow portrait slot."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact fallback fits the portrait quadrant; short CMA title bar avoids museum-name truncation."
     },
     {
       "id": "empty-og_bwry-landscape-full",
@@ -225,7 +178,7 @@
       "image": "tests/images/empty-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Centered Gallery Unavailable fallback with clear DAILY ARTWORK hierarchy and retry copy. Matches og_png output in the current test matrix."
+      "assessment": "Centered Gallery Unavailable fallback with clear DAILY ARTWORK hierarchy and readable retry copy. Matches og_png output in the current test matrix."
     },
     {
       "id": "empty-og_bwry-landscape-half_horizontal",
@@ -236,7 +189,7 @@
       "image": "tests/images/empty-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Fallback label and Gallery Unavailable copy center cleanly beside each other. Matches og_png output in the current test matrix."
+      "assessment": "Fallback label and Gallery Unavailable copy center side-by-side within the strip. Matches og_png output in the current test matrix."
     },
     {
       "id": "empty-og_bwry-landscape-half_vertical",
@@ -247,7 +200,7 @@
       "image": "tests/images/empty-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Fallback label, title and retry note are centered in the tall slot; layout is intact. Matches og_png output in the current test matrix."
+      "assessment": "Fallback label, title and retry note center cleanly in the tall slot. Matches og_png output in the current test matrix."
     },
     {
       "id": "empty-og_bwry-landscape-quadrant",
@@ -258,7 +211,7 @@
       "image": "tests/images/empty-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact fallback shows GALLERY, Unavailable and retry note cleanly. Matches og_png output in the current test matrix."
+      "assessment": "Compact GALLERY / Unavailable / Retrying soon fallback fits the quadrant. Matches og_png output in the current test matrix."
     },
     {
       "id": "empty-og_bwry-portrait-full",
@@ -269,7 +222,7 @@
       "image": "tests/images/empty-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Centered Gallery Unavailable fallback with clear DAILY ARTWORK hierarchy and retry copy. Matches og_png output in the current test matrix."
+      "assessment": "Centered Gallery Unavailable fallback fits portrait height cleanly with readable retry copy. Matches og_png output in the current test matrix."
     },
     {
       "id": "empty-og_bwry-portrait-half_horizontal",
@@ -280,7 +233,7 @@
       "image": "tests/images/empty-og_bwry-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Fallback label and Gallery Unavailable copy center cleanly beside each other. Matches og_png output in the current test matrix."
+      "assessment": "Fallback copy centers cleanly in the portrait half-horizontal slot. Matches og_png output in the current test matrix."
     },
     {
       "id": "empty-og_bwry-portrait-half_vertical",
@@ -289,11 +242,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Fallback label, title and retry note are centered in the tall slot; layout is intact. Title bar museum name truncates in the narrow portrait slot. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Fallback copy fits the tall narrow slot; short CMA title bar avoids truncation. Matches og_png output in the current test matrix."
     },
     {
       "id": "empty-og_bwry-portrait-quadrant",
@@ -302,11 +253,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/empty-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Compact fallback shows GALLERY, Unavailable and retry note cleanly. Title bar museum name truncates in the narrow portrait slot. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact fallback fits the portrait quadrant; short CMA title bar avoids museum-name truncation. Matches og_png output in the current test matrix."
     },
     {
       "id": "empty-v2-landscape-full",
@@ -317,7 +266,7 @@
       "image": "tests/images/empty-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Centered Gallery Unavailable fallback with clear DAILY ARTWORK hierarchy and retry copy."
+      "assessment": "Centered Gallery Unavailable fallback with clear DAILY ARTWORK hierarchy and readable retry copy."
     },
     {
       "id": "empty-v2-landscape-half_horizontal",
@@ -328,7 +277,7 @@
       "image": "tests/images/empty-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Fallback label and Gallery Unavailable copy center cleanly beside each other."
+      "assessment": "Fallback label and Gallery Unavailable copy center side-by-side within the strip."
     },
     {
       "id": "empty-v2-landscape-half_vertical",
@@ -339,7 +288,7 @@
       "image": "tests/images/empty-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Fallback label, title and retry note are centered in the tall slot; layout is intact."
+      "assessment": "Fallback label, title and retry note center cleanly in the tall slot."
     },
     {
       "id": "empty-v2-landscape-quadrant",
@@ -350,7 +299,7 @@
       "image": "tests/images/empty-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact fallback shows GALLERY, Unavailable and retry note cleanly."
+      "assessment": "Compact GALLERY / Unavailable / Retrying soon fallback fits the quadrant."
     },
     {
       "id": "empty-v2-portrait-full",
@@ -361,7 +310,7 @@
       "image": "tests/images/empty-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Centered Gallery Unavailable fallback with clear DAILY ARTWORK hierarchy and retry copy."
+      "assessment": "Centered Gallery Unavailable fallback fits portrait height cleanly with readable retry copy."
     },
     {
       "id": "empty-v2-portrait-half_horizontal",
@@ -372,7 +321,7 @@
       "image": "tests/images/empty-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Fallback label and Gallery Unavailable copy center cleanly beside each other."
+      "assessment": "Fallback copy centers cleanly in the portrait half-horizontal slot."
     },
     {
       "id": "empty-v2-portrait-half_vertical",
@@ -383,7 +332,7 @@
       "image": "tests/images/empty-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Fallback label, title and retry note are centered in the tall slot; layout is intact."
+      "assessment": "Fallback copy fits the tall narrow slot; short CMA title bar avoids truncation."
     },
     {
       "id": "empty-v2-portrait-quadrant",
@@ -394,7 +343,7 @@
       "image": "tests/images/empty-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact fallback shows GALLERY, Unavailable and retry note cleanly."
+      "assessment": "Compact fallback fits the portrait quadrant; short CMA title bar avoids museum-name truncation."
     },
     {
       "id": "empty-frame-landscape-full",
@@ -403,11 +352,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Centered Gallery Unavailable fallback with clear DAILY ARTWORK hierarchy and retry copy."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered Gallery Unavailable fallback with clear DAILY ARTWORK hierarchy and readable retry copy. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "empty-frame-landscape-half_horizontal",
@@ -416,11 +363,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Fallback label and Gallery Unavailable copy center cleanly beside each other."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Fallback label and Gallery Unavailable copy center side-by-side within the strip. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "empty-frame-landscape-half_vertical",
@@ -429,11 +374,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Fallback label, title and retry note are centered in the tall slot; layout is intact."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Fallback label, title and retry note center cleanly in the tall slot. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "empty-frame-landscape-quadrant",
@@ -442,11 +385,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/empty-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Compact fallback shows GALLERY, Unavailable and retry note cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact GALLERY / Unavailable / Retrying soon fallback fits the quadrant. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "empty-frame-portrait-full",
@@ -455,11 +396,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Centered Gallery Unavailable fallback with clear DAILY ARTWORK hierarchy and retry copy."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered Gallery Unavailable fallback fits portrait height cleanly with readable retry copy. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "empty-frame-portrait-half_horizontal",
@@ -468,11 +407,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Fallback label and Gallery Unavailable copy center cleanly beside each other."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Fallback copy centers cleanly in the portrait half-horizontal slot. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "empty-frame-portrait-half_vertical",
@@ -481,11 +418,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Fallback label, title and retry note are centered in the tall slot; layout is intact."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Fallback copy fits the tall narrow slot; short CMA title bar avoids truncation. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "empty-frame-portrait-quadrant",
@@ -494,11 +429,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/empty-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Compact fallback shows GALLERY, Unavailable and retry note cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact fallback fits the portrait quadrant; short CMA title bar avoids museum-name truncation. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "minimal-og_png-landscape-full",
@@ -507,11 +440,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/minimal-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Gallery Split artwork fills the left panel; sparse placard shows THE MET, date, title and artist cleanly. Placard stretches with a large empty lower area."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Gallery Split artwork fills the left panel; sparse placard centers THE MET, date, title and artist vertically with no empty divider rule."
     },
     {
       "id": "minimal-og_png-landscape-half_horizontal",
@@ -520,11 +451,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/minimal-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Artwork and placard fit side-by-side; sparse placard leaves the lower right panel empty. Placard stretches with a large empty lower area."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and right placard fit side-by-side; sparse placard content centers vertically without an empty lower panel."
     },
     {
       "id": "minimal-og_png-landscape-half_vertical",
@@ -555,12 +484,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/minimal-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_artwork_gap",
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Artwork and placard stack cleanly; contained artwork sits small with a gap above the placard card. Placard stretches with a large empty lower area. Gap above placard is noticeable."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and placard group center vertically as a compact unit with no gap above the card; sparse placard fits content cleanly."
     },
     {
       "id": "minimal-og_png-portrait-half_horizontal",
@@ -569,11 +495,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/minimal-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Side-by-side split fits narrow portrait width; sparse placard leaves most of the panel empty. Placard stretches with a large empty lower area."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Side-by-side split fits narrow portrait width; sparse placard content centers vertically with title and artist legible."
     },
     {
       "id": "minimal-og_png-portrait-half_vertical",
@@ -582,12 +506,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/minimal-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_vertical_image_gap",
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Narrow tall slot frames the contained artwork with large blank bands above and below; compact placard copy fits. Portrait half-vertical artwork floats in excessive vertical whitespace. Title bar museum name truncates."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and compact placard center as a cohesive group in the tall portrait slot; short The Met title bar avoids truncation."
     },
     {
       "id": "minimal-og_png-portrait-quadrant",
@@ -596,11 +517,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/minimal-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Artwork above compact card fits within the portrait quadrant. Title bar museum name truncates."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork above compact card fits; short The Met title bar removes museum-name truncation."
     },
     {
       "id": "minimal-og_bwry-landscape-full",
@@ -609,11 +528,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/minimal-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Gallery Split artwork fills the left panel; sparse placard shows THE MET, date, title and artist cleanly. Placard stretches with a large empty lower area. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Gallery Split artwork fills the left panel; sparse placard centers THE MET, date, title and artist vertically with no empty divider rule. Matches og_png output in the current test matrix."
     },
     {
       "id": "minimal-og_bwry-landscape-half_horizontal",
@@ -622,11 +539,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/minimal-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Artwork and placard fit side-by-side; sparse placard leaves the lower right panel empty. Placard stretches with a large empty lower area. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and right placard fit side-by-side; sparse placard content centers vertically without an empty lower panel. Matches og_png output in the current test matrix."
     },
     {
       "id": "minimal-og_bwry-landscape-half_vertical",
@@ -657,12 +572,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/minimal-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_artwork_gap",
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Artwork and placard stack cleanly; contained artwork sits small with a gap above the placard card. Placard stretches with a large empty lower area. Gap above placard is noticeable. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and placard group center vertically as a compact unit with no gap above the card; sparse placard fits content cleanly. Matches og_png output in the current test matrix."
     },
     {
       "id": "minimal-og_bwry-portrait-half_horizontal",
@@ -671,11 +583,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/minimal-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Side-by-side split fits narrow portrait width; sparse placard leaves most of the panel empty. Placard stretches with a large empty lower area. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Side-by-side split fits narrow portrait width; sparse placard content centers vertically with title and artist legible. Matches og_png output in the current test matrix."
     },
     {
       "id": "minimal-og_bwry-portrait-half_vertical",
@@ -684,12 +594,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/minimal-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_vertical_image_gap",
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Narrow tall slot frames the contained artwork with large blank bands above and below; compact placard copy fits. Portrait half-vertical artwork floats in excessive vertical whitespace. Title bar museum name truncates. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and compact placard center as a cohesive group in the tall portrait slot; short The Met title bar avoids truncation. Matches og_png output in the current test matrix."
     },
     {
       "id": "minimal-og_bwry-portrait-quadrant",
@@ -698,11 +605,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/minimal-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Artwork above compact card fits within the portrait quadrant. Title bar museum name truncates. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork above compact card fits; short The Met title bar removes museum-name truncation. Matches og_png output in the current test matrix."
     },
     {
       "id": "minimal-v2-landscape-full",
@@ -711,11 +616,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/minimal-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Gallery Split artwork fills the left panel; sparse placard shows THE MET, date, title and artist cleanly. Placard stretches with a large empty lower area."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Gallery Split artwork fills the left panel; sparse placard centers THE MET, date, title and artist vertically with no empty divider rule."
     },
     {
       "id": "minimal-v2-landscape-half_horizontal",
@@ -724,11 +627,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/minimal-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Artwork and placard fit side-by-side; sparse placard leaves the lower right panel empty. Placard stretches with a large empty lower area."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and right placard fit side-by-side; sparse placard content centers vertically without an empty lower panel."
     },
     {
       "id": "minimal-v2-landscape-half_vertical",
@@ -759,12 +660,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/minimal-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_artwork_gap",
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Artwork and placard stack cleanly; contained artwork sits small with a gap above the placard card. Placard stretches with a large empty lower area. Gap above placard is noticeable."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and placard group center vertically as a compact unit with no gap above the card; sparse placard fits content cleanly."
     },
     {
       "id": "minimal-v2-portrait-half_horizontal",
@@ -773,11 +671,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/minimal-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Side-by-side split fits narrow portrait width; sparse placard leaves most of the panel empty. Placard stretches with a large empty lower area."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Side-by-side split fits narrow portrait width; sparse placard content centers vertically with title and artist legible."
     },
     {
       "id": "minimal-v2-portrait-half_vertical",
@@ -786,11 +682,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/minimal-v2-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_vertical_image_gap"
-      ],
-      "assessment": "Narrow tall slot frames the contained artwork with large blank bands above and below; compact placard copy fits. Portrait half-vertical artwork floats in excessive vertical whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and compact placard center as a cohesive group in the tall portrait slot; short The Met title bar avoids truncation."
     },
     {
       "id": "minimal-v2-portrait-quadrant",
@@ -801,7 +695,7 @@
       "image": "tests/images/minimal-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Artwork above compact card fits within the portrait quadrant."
+      "assessment": "Artwork above compact card fits; short The Met title bar removes museum-name truncation."
     },
     {
       "id": "minimal-frame-landscape-full",
@@ -810,12 +704,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/minimal-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled",
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Gallery Split artwork fills the left panel; sparse placard shows THE MET, date, title and artist cleanly. Placard stretches with a large empty lower area."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Gallery Split artwork fills the left panel; sparse placard centers THE MET, date, title and artist vertically with no empty divider rule. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "minimal-frame-landscape-half_horizontal",
@@ -824,12 +715,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/minimal-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled",
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Artwork and placard fit side-by-side; sparse placard leaves the lower right panel empty. Placard stretches with a large empty lower area."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and right placard fit side-by-side; sparse placard content centers vertically without an empty lower panel. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "minimal-frame-landscape-half_vertical",
@@ -838,11 +726,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/minimal-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Framed artwork above compact placard; title, artist, date and badge fit cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Framed artwork above compact placard; title, artist, date and badge fit cleanly. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "minimal-frame-landscape-quadrant",
@@ -851,11 +737,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/minimal-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Compact split card shows artwork, badge, title, artist and date cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact split card shows artwork, badge, title, artist and date cleanly. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "minimal-frame-portrait-full",
@@ -864,13 +748,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/minimal-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled",
-        "portrait_full_artwork_gap",
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Artwork and placard stack cleanly; contained artwork sits small with a gap above the placard card. Placard stretches with a large empty lower area. Gap above placard is noticeable."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and placard group center vertically as a compact unit with no gap above the card; sparse placard fits content cleanly. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "minimal-frame-portrait-half_horizontal",
@@ -879,12 +759,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/minimal-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled",
-        "gallery_split_sparse_placard_gap"
-      ],
-      "assessment": "Side-by-side split fits narrow portrait width; sparse placard leaves most of the panel empty. Placard stretches with a large empty lower area."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Side-by-side split fits narrow portrait width; sparse placard content centers vertically with title and artist legible. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "minimal-frame-portrait-half_vertical",
@@ -893,12 +770,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/minimal-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled",
-        "portrait_half_vertical_image_gap"
-      ],
-      "assessment": "Narrow tall slot frames the contained artwork with large blank bands above and below; compact placard copy fits. Portrait half-vertical artwork floats in excessive vertical whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and compact placard center as a cohesive group in the tall portrait slot; short The Met title bar avoids truncation. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "minimal-frame-portrait-quadrant",
@@ -907,11 +781,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/minimal-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Artwork above compact card fits within the portrait quadrant."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork above compact card fits; short The Met title bar removes museum-name truncation. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "long_text-og_png-landscape-full",
@@ -922,7 +794,7 @@
       "image": "tests/images/long_text-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Long title wraps across the placard cleanly with full artist, medium and culture visible."
+      "assessment": "Long title wraps cleanly across the placard with full artist, medium and culture visible."
     },
     {
       "id": "long_text-og_png-landscape-half_horizontal",
@@ -931,11 +803,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/long_text-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Artwork and right placard fit side-by-side. Long title/artist/medium clamp with ellipses where space remains."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and right placard fit; full long title, artist and medium display without ellipsis."
     },
     {
       "id": "long_text-og_png-landscape-half_vertical",
@@ -944,11 +814,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/long_text-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Artwork frames above the compact placard. Long title/artist/medium clamp with ellipses where space remains."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork frames above the compact placard; long title, artist and medium wrap fully without clipping."
     },
     {
       "id": "long_text-og_png-landscape-quadrant",
@@ -957,11 +825,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/long_text-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Compact split quadrant keeps artwork left and metadata right. Long title/artist/medium clamp with ellipses where space remains."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact split quadrant shows the full long title and artist without ellipsis using a reduced long-title scale."
     },
     {
       "id": "long_text-og_png-portrait-full",
@@ -970,12 +836,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/long_text-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_artwork_gap",
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Artwork and placard stack in portrait; contained artwork leaves a gap above the placard and the long title clamps to two lines with an ellipsis."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and placard group center vertically; full title wraps without ellipsis and all metadata fits."
     },
     {
       "id": "long_text-og_png-portrait-half_horizontal",
@@ -984,11 +847,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_text-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Wide portrait placard holds long title and metadata. Long title/artist/medium clamp with ellipses where space remains."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Narrow portrait placard shows the full long title, artist and medium across allowed lines without truncation."
     },
     {
       "id": "long_text-og_png-portrait-half_vertical",
@@ -997,13 +858,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_text-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_vertical_image_gap",
-        "long_text_clamped_compact_views",
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Narrow tall slot leaves large blank bands around the contained artwork. Long title/artist/medium clamp with ellipses where space remains. Artwork floats in excessive vertical whitespace. Title bar museum name truncates."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and compact placard center as a cohesive group; full long title, artist and medium wrap cleanly with short CMA title bar."
     },
     {
       "id": "long_text-og_png-portrait-quadrant",
@@ -1012,12 +869,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_text-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "long_text_clamped_compact_views",
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Narrow portrait quadrant keeps artwork above the metadata block. Long title/artist/medium clamp with ellipses where space remains. Title bar museum name truncates."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Portrait quadrant wraps the full long title and artist cleanly; short CMA title bar fits."
     },
     {
       "id": "long_text-og_bwry-landscape-full",
@@ -1028,7 +882,7 @@
       "image": "tests/images/long_text-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Long title wraps across the placard cleanly with full artist, medium and culture visible. Matches og_png output in the current test matrix."
+      "assessment": "Long title wraps cleanly across the placard with full artist, medium and culture visible. Matches og_png output in the current test matrix."
     },
     {
       "id": "long_text-og_bwry-landscape-half_horizontal",
@@ -1037,11 +891,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/long_text-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Artwork and right placard fit side-by-side. Long title/artist/medium clamp with ellipses where space remains. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and right placard fit; full long title, artist and medium display without ellipsis. Matches og_png output in the current test matrix."
     },
     {
       "id": "long_text-og_bwry-landscape-half_vertical",
@@ -1050,11 +902,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/long_text-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Artwork frames above the compact placard. Long title/artist/medium clamp with ellipses where space remains. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork frames above the compact placard; long title, artist and medium wrap fully without clipping. Matches og_png output in the current test matrix."
     },
     {
       "id": "long_text-og_bwry-landscape-quadrant",
@@ -1063,11 +913,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/long_text-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Compact split quadrant keeps artwork left and metadata right. Long title/artist/medium clamp with ellipses where space remains. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact split quadrant shows the full long title and artist without ellipsis using a reduced long-title scale. Matches og_png output in the current test matrix."
     },
     {
       "id": "long_text-og_bwry-portrait-full",
@@ -1076,12 +924,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/long_text-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_artwork_gap",
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Artwork and placard stack in portrait; contained artwork leaves a gap above the placard and the long title clamps to two lines with an ellipsis. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and placard group center vertically; full title wraps without ellipsis and all metadata fits. Matches og_png output in the current test matrix."
     },
     {
       "id": "long_text-og_bwry-portrait-half_horizontal",
@@ -1090,11 +935,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_text-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Wide portrait placard holds long title and metadata. Long title/artist/medium clamp with ellipses where space remains. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Narrow portrait placard shows the full long title, artist and medium across allowed lines without truncation. Matches og_png output in the current test matrix."
     },
     {
       "id": "long_text-og_bwry-portrait-half_vertical",
@@ -1103,13 +946,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_text-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_vertical_image_gap",
-        "long_text_clamped_compact_views",
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Narrow tall slot leaves large blank bands around the contained artwork. Long title/artist/medium clamp with ellipses where space remains. Artwork floats in excessive vertical whitespace. Title bar museum name truncates. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and compact placard center as a cohesive group; full long title, artist and medium wrap cleanly with short CMA title bar. Matches og_png output in the current test matrix."
     },
     {
       "id": "long_text-og_bwry-portrait-quadrant",
@@ -1118,12 +957,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_text-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "long_text_clamped_compact_views",
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Narrow portrait quadrant keeps artwork above the metadata block. Long title/artist/medium clamp with ellipses where space remains. Title bar museum name truncates. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Portrait quadrant wraps the full long title and artist cleanly; short CMA title bar fits. Matches og_png output in the current test matrix."
     },
     {
       "id": "long_text-v2-landscape-full",
@@ -1134,7 +970,7 @@
       "image": "tests/images/long_text-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Long title wraps across the placard cleanly with full artist, medium and culture visible."
+      "assessment": "Long title wraps cleanly across the placard with full artist, medium and culture visible."
     },
     {
       "id": "long_text-v2-landscape-half_horizontal",
@@ -1145,7 +981,7 @@
       "image": "tests/images/long_text-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Artwork and right placard fit side-by-side."
+      "assessment": "Artwork and right placard fit; full long title, artist and medium display without ellipsis."
     },
     {
       "id": "long_text-v2-landscape-half_vertical",
@@ -1154,11 +990,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/long_text-v2-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Artwork frames above the compact placard. Long title/artist/medium clamp with ellipses where space remains."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork frames above the compact placard; long title, artist and medium wrap fully without clipping."
     },
     {
       "id": "long_text-v2-landscape-quadrant",
@@ -1167,11 +1001,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/long_text-v2-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Compact split quadrant keeps artwork left and metadata right. Long title/artist/medium clamp with ellipses where space remains."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact split quadrant shows the full long title and artist without ellipsis using a reduced long-title scale."
     },
     {
       "id": "long_text-v2-portrait-full",
@@ -1180,11 +1012,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/long_text-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_full_artwork_gap"
-      ],
-      "assessment": "Artwork and placard stack in portrait; title wraps fully on TRMNL X, with a noticeable gap between the contained artwork and the placard card."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and placard group center vertically; full title wraps without ellipsis and all metadata fits."
     },
     {
       "id": "long_text-v2-portrait-half_horizontal",
@@ -1193,11 +1023,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_text-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Wide portrait placard holds long title and metadata. Long title/artist/medium clamp with ellipses where space remains."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Narrow portrait placard shows the full long title, artist and medium across allowed lines without truncation."
     },
     {
       "id": "long_text-v2-portrait-half_vertical",
@@ -1206,12 +1034,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_text-v2-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_vertical_image_gap",
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Narrow tall slot leaves large blank bands around the contained artwork. Long title/artist/medium clamp with ellipses where space remains. Artwork floats in excessive vertical whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and compact placard center as a cohesive group; full long title, artist and medium wrap cleanly with short CMA title bar."
     },
     {
       "id": "long_text-v2-portrait-quadrant",
@@ -1220,11 +1045,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_text-v2-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "long_text_clamped_compact_views"
-      ],
-      "assessment": "Narrow portrait quadrant keeps artwork above the metadata block. Long title/artist/medium clamp with ellipses where space remains."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Portrait quadrant wraps the full long title and artist cleanly; short CMA title bar fits."
     },
     {
       "id": "long_text-frame-landscape-full",
@@ -1233,11 +1056,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/long_text-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Long title wraps across the placard cleanly with full artist, medium and culture visible."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long title wraps cleanly across the placard with full artist, medium and culture visible. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "long_text-frame-landscape-half_horizontal",
@@ -1246,11 +1067,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/long_text-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Artwork and right placard fit side-by-side."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and right placard fit; full long title, artist and medium display without ellipsis. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "long_text-frame-landscape-half_vertical",
@@ -1259,11 +1078,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/long_text-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Artwork frames above the compact placard."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork frames above the compact placard; long title, artist and medium wrap fully without clipping. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "long_text-frame-landscape-quadrant",
@@ -1272,11 +1089,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/long_text-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Compact split quadrant keeps artwork left and metadata right."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Compact split quadrant shows the full long title and artist without ellipsis using a reduced long-title scale. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "long_text-frame-portrait-full",
@@ -1285,12 +1100,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/long_text-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled",
-        "portrait_full_artwork_gap"
-      ],
-      "assessment": "Artwork and placard stack in portrait; contained artwork leaves a gap above the placard and metadata renders tiny at Frame scale."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and placard group center vertically; full title wraps without ellipsis and all metadata fits. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "long_text-frame-portrait-half_horizontal",
@@ -1299,11 +1111,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_text-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Wide portrait placard holds long title and metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Narrow portrait placard shows the full long title, artist and medium across allowed lines without truncation. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "long_text-frame-portrait-half_vertical",
@@ -1312,12 +1122,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_text-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled",
-        "portrait_half_vertical_image_gap"
-      ],
-      "assessment": "Narrow tall slot leaves large blank bands around the contained artwork. Artwork floats in excessive vertical whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Artwork and compact placard center as a cohesive group; full long title, artist and medium wrap cleanly with short CMA title bar. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "long_text-frame-portrait-quadrant",
@@ -1326,11 +1133,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_text-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Narrow portrait quadrant keeps artwork above the metadata block."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Portrait quadrant wraps the full long title and artist cleanly; short CMA title bar fits. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "dense-og_png-landscape-full",
@@ -1341,7 +1146,7 @@
       "image": "tests/images/dense-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Museum Placard framed artwork dominates the top area; bottom caption strip shows title, artist and medium cleanly."
+      "assessment": "Museum Placard framed artwork dominates the top area; bottom caption strip shows title, artist, medium, badge and date cleanly."
     },
     {
       "id": "dense-og_png-landscape-half_horizontal",
@@ -1363,7 +1168,7 @@
       "image": "tests/images/dense-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Cover-fitted artwork frames above the compact placard; title, artist, medium and badge fit cleanly."
+      "assessment": "Cover-fitted artwork above compact placard; title, artist, medium and badge fit cleanly."
     },
     {
       "id": "dense-og_png-landscape-quadrant",
@@ -1394,11 +1199,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/dense-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "dense_portrait_title_clamp"
-      ],
-      "assessment": "Cover-fitted artwork and caption panel fit narrow portrait width. Title truncates with an ellipsis despite unused vertical space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Cover-fitted artwork and portrait caption panel fit; title wraps fully across three lines without ellipsis."
     },
     {
       "id": "dense-og_png-portrait-half_vertical",
@@ -1407,11 +1210,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/dense-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Cover-fitted artwork fills the tall portrait frame; compact caption and medium fit cleanly. Title bar museum name truncates in the narrow portrait slot."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Cover-fitted artwork fills the tall portrait frame; compact caption and medium fit cleanly with short V&A title bar."
     },
     {
       "id": "dense-og_png-portrait-quadrant",
@@ -1420,12 +1221,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/dense-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "dense_portrait_title_clamp",
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Cover-fitted artwork fills the portrait quadrant above the metadata block. Title truncates with an ellipsis despite unused vertical space. Title bar museum name truncates in the narrow portrait slot."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Cover-fitted artwork fills the top; title wraps cleanly across two lines without ellipsis and the short V&A title bar fits."
     },
     {
       "id": "dense-og_bwry-landscape-full",
@@ -1436,7 +1234,7 @@
       "image": "tests/images/dense-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Museum Placard framed artwork dominates the top area; bottom caption strip shows title, artist and medium cleanly. Matches og_png output in the current test matrix."
+      "assessment": "Museum Placard framed artwork dominates the top area; bottom caption strip shows title, artist, medium, badge and date cleanly. Matches og_png output in the current test matrix."
     },
     {
       "id": "dense-og_bwry-landscape-half_horizontal",
@@ -1458,7 +1256,7 @@
       "image": "tests/images/dense-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Cover-fitted artwork frames above the compact placard; title, artist, medium and badge fit cleanly. Matches og_png output in the current test matrix."
+      "assessment": "Cover-fitted artwork above compact placard; title, artist, medium and badge fit cleanly. Matches og_png output in the current test matrix."
     },
     {
       "id": "dense-og_bwry-landscape-quadrant",
@@ -1489,11 +1287,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/dense-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "dense_portrait_title_clamp"
-      ],
-      "assessment": "Cover-fitted artwork and caption panel fit narrow portrait width. Title truncates with an ellipsis despite unused vertical space. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Cover-fitted artwork and portrait caption panel fit; title wraps fully across three lines without ellipsis. Matches og_png output in the current test matrix."
     },
     {
       "id": "dense-og_bwry-portrait-half_vertical",
@@ -1502,11 +1298,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/dense-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Cover-fitted artwork fills the tall portrait frame; compact caption and medium fit cleanly. Title bar museum name truncates in the narrow portrait slot. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Cover-fitted artwork fills the tall portrait frame; compact caption and medium fit cleanly with short V&A title bar. Matches og_png output in the current test matrix."
     },
     {
       "id": "dense-og_bwry-portrait-quadrant",
@@ -1515,12 +1309,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/dense-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "dense_portrait_title_clamp",
-        "portrait_narrow_title_bar_truncated"
-      ],
-      "assessment": "Cover-fitted artwork fills the portrait quadrant above the metadata block. Title truncates with an ellipsis despite unused vertical space. Title bar museum name truncates in the narrow portrait slot. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Cover-fitted artwork fills the top; title wraps cleanly across two lines without ellipsis and the short V&A title bar fits. Matches og_png output in the current test matrix."
     },
     {
       "id": "dense-v2-landscape-full",
@@ -1531,7 +1322,7 @@
       "image": "tests/images/dense-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Museum Placard framed artwork dominates the top area; bottom caption strip shows title, artist and medium cleanly."
+      "assessment": "Museum Placard framed artwork dominates the top area; bottom caption strip shows title, artist, medium, badge and date cleanly."
     },
     {
       "id": "dense-v2-landscape-half_horizontal",
@@ -1553,7 +1344,7 @@
       "image": "tests/images/dense-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Cover-fitted artwork frames above the compact placard; title, artist, medium and badge fit cleanly."
+      "assessment": "Cover-fitted artwork above compact placard; title, artist, medium and badge fit cleanly."
     },
     {
       "id": "dense-v2-landscape-quadrant",
@@ -1586,7 +1377,7 @@
       "image": "tests/images/dense-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Cover-fitted artwork and caption panel fit narrow portrait width."
+      "assessment": "Cover-fitted artwork and portrait caption panel fit; title wraps fully across three lines without ellipsis."
     },
     {
       "id": "dense-v2-portrait-half_vertical",
@@ -1597,7 +1388,7 @@
       "image": "tests/images/dense-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Cover-fitted artwork fills the tall portrait frame; compact caption and medium fit cleanly."
+      "assessment": "Cover-fitted artwork fills the tall portrait frame; compact caption and medium fit cleanly with short V&A title bar."
     },
     {
       "id": "dense-v2-portrait-quadrant",
@@ -1608,7 +1399,7 @@
       "image": "tests/images/dense-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Cover-fitted artwork fills the portrait quadrant above the metadata block."
+      "assessment": "Cover-fitted artwork fills the top; title wraps cleanly across two lines without ellipsis and the short V&A title bar fits."
     },
     {
       "id": "dense-frame-landscape-full",
@@ -1617,11 +1408,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/dense-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Museum Placard framed artwork dominates the top area; bottom caption strip shows title, artist and medium cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Museum Placard framed artwork dominates the top area; bottom caption strip shows title, artist, medium, badge and date cleanly. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "dense-frame-landscape-half_horizontal",
@@ -1630,11 +1419,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/dense-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Cover-fitted artwork left and compact caption panel right; title, artist, medium, badge and date fit cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Cover-fitted artwork left and compact caption panel right; title, artist, medium, badge and date fit cleanly. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "dense-frame-landscape-half_vertical",
@@ -1643,11 +1430,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/dense-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Cover-fitted artwork frames above the compact placard; title, artist, medium and badge fit cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Cover-fitted artwork above compact placard; title, artist, medium and badge fit cleanly. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "dense-frame-landscape-quadrant",
@@ -1656,11 +1441,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/dense-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Cover-fitted artwork and compact title/artist/date caption fit cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Cover-fitted artwork and compact title/artist/date caption fit cleanly. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "dense-frame-portrait-full",
@@ -1669,11 +1452,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/dense-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Cover-fitted artwork fills the tall portrait frame; caption strip fits title, artist and medium cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Cover-fitted artwork fills the tall portrait frame; caption strip fits title, artist and medium cleanly. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "dense-frame-portrait-half_horizontal",
@@ -1682,11 +1463,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/dense-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Cover-fitted artwork and caption panel fit narrow portrait width."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Cover-fitted artwork and portrait caption panel fit; title wraps fully across three lines without ellipsis. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "dense-frame-portrait-half_vertical",
@@ -1695,11 +1474,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/dense-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Cover-fitted artwork fills the tall portrait frame; compact caption and medium fit cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Cover-fitted artwork fills the tall portrait frame; compact caption and medium fit cleanly with short V&A title bar. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "dense-frame-portrait-quadrant",
@@ -1708,11 +1485,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/dense-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_under_scaled"
-      ],
-      "assessment": "Cover-fitted artwork fills the portrait quadrant above the metadata block."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Cover-fitted artwork fills the top; title wraps cleanly across two lines without ellipsis and the short V&A title bar fits. Frame-specific Liquid scaling enlarges headings, labels and padding; framework title bar remains default."
     },
     {
       "id": "toggled-og_png-landscape-full",
@@ -1734,7 +1509,7 @@
       "image": "tests/images/toggled-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Minimalist artwork centered in the wide strip; details and title bar hidden; contain fit leaves generous side whitespace."
+      "assessment": "Minimalist artwork centered in the wide strip; details and title bar hidden; contain fit leaves side whitespace as configured."
     },
     {
       "id": "toggled-og_png-landscape-half_vertical",
@@ -1787,11 +1562,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/toggled-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_vertical_image_gap"
-      ],
-      "assessment": "Narrow tall half-vertical slot leaves large blank bands above and below the contained artwork; details and title bar hidden. Portrait half-vertical artwork floats in excessive vertical whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Minimalist artwork fills the tall portrait half-vertical slot with a cover crop; details and title bar hidden cleanly."
     },
     {
       "id": "toggled-og_png-portrait-quadrant",
@@ -1824,7 +1597,7 @@
       "image": "tests/images/toggled-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Minimalist artwork centered in the wide strip; details and title bar hidden; contain fit leaves generous side whitespace. Matches og_png output in the current test matrix."
+      "assessment": "Minimalist artwork centered in the wide strip; details and title bar hidden; contain fit leaves side whitespace as configured. Matches og_png output in the current test matrix."
     },
     {
       "id": "toggled-og_bwry-landscape-half_vertical",
@@ -1877,11 +1650,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/toggled-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_vertical_image_gap"
-      ],
-      "assessment": "Narrow tall half-vertical slot leaves large blank bands above and below the contained artwork; details and title bar hidden. Portrait half-vertical artwork floats in excessive vertical whitespace. Matches og_png output in the current test matrix."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Minimalist artwork fills the tall portrait half-vertical slot with a cover crop; details and title bar hidden cleanly. Matches og_png output in the current test matrix."
     },
     {
       "id": "toggled-og_bwry-portrait-quadrant",
@@ -1914,7 +1685,7 @@
       "image": "tests/images/toggled-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Minimalist artwork centered in the wide strip; details and title bar hidden; contain fit leaves generous side whitespace."
+      "assessment": "Minimalist artwork centered in the wide strip; details and title bar hidden; contain fit leaves side whitespace as configured."
     },
     {
       "id": "toggled-v2-landscape-half_vertical",
@@ -1967,11 +1738,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/toggled-v2-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_vertical_image_gap"
-      ],
-      "assessment": "Narrow tall half-vertical slot leaves large blank bands above and below the contained artwork; details and title bar hidden. Portrait half-vertical artwork floats in excessive vertical whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Minimalist artwork fills the tall portrait half-vertical slot with a cover crop; details and title bar hidden cleanly."
     },
     {
       "id": "toggled-v2-portrait-quadrant",
@@ -1993,7 +1762,7 @@
       "image": "tests/images/toggled-frame-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Minimalist full-frame artwork centered on white; details and title bar hidden as configured; contain fit letterboxes sides without clipping."
+      "assessment": "Minimalist full-frame artwork centered on white; details and title bar hidden as configured; contain fit letterboxes sides without clipping. No text elements to scale on Frame; artwork fills the viewport slot."
     },
     {
       "id": "toggled-frame-landscape-half_horizontal",
@@ -2004,7 +1773,7 @@
       "image": "tests/images/toggled-frame-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Minimalist artwork centered in the wide strip; details and title bar hidden; contain fit leaves generous side whitespace."
+      "assessment": "Minimalist artwork centered in the wide strip; details and title bar hidden; contain fit leaves side whitespace as configured. No text elements to scale on Frame; artwork fills the viewport slot."
     },
     {
       "id": "toggled-frame-landscape-half_vertical",
@@ -2015,7 +1784,7 @@
       "image": "tests/images/toggled-frame-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Minimalist artwork centered in the half-vertical panel; details and title bar hidden cleanly."
+      "assessment": "Minimalist artwork centered in the half-vertical panel; details and title bar hidden cleanly. No text elements to scale on Frame; artwork fills the viewport slot."
     },
     {
       "id": "toggled-frame-landscape-quadrant",
@@ -2026,7 +1795,7 @@
       "image": "tests/images/toggled-frame-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Minimalist artwork centered in the compact quadrant; details and title bar hidden cleanly."
+      "assessment": "Minimalist artwork centered in the compact quadrant; details and title bar hidden cleanly. No text elements to scale on Frame; artwork fills the viewport slot."
     },
     {
       "id": "toggled-frame-portrait-full",
@@ -2037,7 +1806,7 @@
       "image": "tests/images/toggled-frame-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Minimalist full-frame artwork centered on white in portrait; contain fit letterboxes top/bottom without clipping."
+      "assessment": "Minimalist full-frame artwork centered on white in portrait; contain fit letterboxes top/bottom without clipping. No text elements to scale on Frame; artwork fills the viewport slot."
     },
     {
       "id": "toggled-frame-portrait-half_horizontal",
@@ -2048,7 +1817,7 @@
       "image": "tests/images/toggled-frame-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Minimalist artwork centered in the portrait half-horizontal strip; details and title bar hidden cleanly."
+      "assessment": "Minimalist artwork centered in the portrait half-horizontal strip; details and title bar hidden cleanly. No text elements to scale on Frame; artwork fills the viewport slot."
     },
     {
       "id": "toggled-frame-portrait-half_vertical",
@@ -2057,11 +1826,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/toggled-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "portrait_half_vertical_image_gap"
-      ],
-      "assessment": "Narrow tall half-vertical slot leaves large blank bands above and below the contained artwork; details and title bar hidden. Portrait half-vertical artwork floats in excessive vertical whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Minimalist artwork fills the tall portrait half-vertical slot with a cover crop; details and title bar hidden cleanly. No text elements to scale on Frame; artwork fills the viewport slot."
     },
     {
       "id": "toggled-frame-portrait-quadrant",
@@ -2072,7 +1839,7 @@
       "image": "tests/images/toggled-frame-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Minimalist artwork centered in the portrait quadrant; details and title bar hidden cleanly."
+      "assessment": "Minimalist artwork centered in the portrait quadrant; details and title bar hidden cleanly. No text elements to scale on Frame; artwork fills the viewport slot."
     }
   ]
 }

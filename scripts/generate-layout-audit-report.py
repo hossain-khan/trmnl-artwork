@@ -173,6 +173,8 @@ def build_html(data: dict, output_path: Path) -> str:
 
     # Findings catalog
     finding_rows = []
+    if not findings:
+        finding_rows.append('<tr><td colspan="5">No active findings — all reviewed renderings are marked pass.</td></tr>')
     for fid, finding in findings.items():
         sev = finding["severity"]
         finding_rows.append(
