@@ -7,7 +7,7 @@ polling_verb: get
 framework_version: latest
 serverless_language: ''
 refresh_interval_floor: ''
-polling_url: 'https://artwork.gohk.xyz/api/v1/daily?source={{ museum_source | default: ''all'' }}&orientation={{ image_orientation | default: ''any'' }}'
+polling_url: 'https://artwork.trmnl.us/api/v1/daily?source={{ museum_source | default: ''all'' }}&orientation={{ image_orientation | default: ''any'' }}'
 polling_headers:
 polling_body:
 id: 567485
