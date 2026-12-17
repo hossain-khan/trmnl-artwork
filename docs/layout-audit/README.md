@@ -78,7 +78,7 @@ For each entry in `tests/images/` (or each scenario in `tests/LAYOUT_TESTS.md`):
    - dark mode/1-bit legibility (tests already assert dark mode for publishable recipe)
 3. Decide `pass` / `warning` / `broken` for **each rendering**.
 
-> Tip: compare against the previous assessment in `layout-render-assessments.json` to see which findings were resolved or introduced.
+> Tip: compare against the previous assessment in `layout-render-assessments.json` to see which findings were resolved or introduced. For a fix PR, preserve the previous `tests/images/` renders and visually compare **every** new rendering against the old one before marking any finding resolved — confirm the target issue improved and no previously passing rendering regressed.
 
 ### Step 3 — Update `layout-render-assessments.json`
 
@@ -179,24 +179,23 @@ In the PR description include:
 
 ---
 
-## 4. Current baseline (2026-12-16, commit `7afe61a`)
+## 4. Current baseline (2026-12-16, commit `e76d30a`)
 
-- **160 renderings:** ✅ 77 pass · ⚠️ 83 warning · ❌ 0 broken
-- Findings:
-  - `frame_under_scaled` (32 rows) — Frame (empty/minimal/long_text/dense) renders typography and placards at OG scale with tiny copy and large unused space
-  - `long_text_clamped_compact_views` (19) — long title/artist/medium clamp with ellipses in compact views and OG portrait full
-  - `portrait_narrow_title_bar_truncated` (16) — OG portrait half_vertical and quadrant clip museum names in the title bar
-  - `gallery_split_sparse_placard_gap` (16) — minimal metadata leaves gallery_split full/half_horizontal placards mostly empty
-  - `portrait_half_vertical_image_gap` (12) — contained artwork floats in large vertical whitespace in portrait half_vertical
-  - `portrait_full_artwork_gap` (8) — gallery_split portrait full leaves a gap between artwork and placard
-  - `dense_portrait_title_clamp` (4) — museum_placard title truncates in OG portrait half_horizontal and quadrant
+- **160 renderings:** ✅ 160 pass · ⚠️ 0 warning · ❌ 0 broken
+- All previously reported findings were resolved and re-validated against the baseline renderings:
+  - `frame_under_scaled` — Frame-specific Liquid scaling (`trmnl.device.model == "frame"` / width) now uses larger `text--*`/`label--*` scales, spacing and padding on Frame. The framework-managed `.title_bar` remains its default size; it is not overridden with custom CSS.
+  - `long_text_clamped_compact_views` — tuned responsive clamps (`data-clamp`, `data-clamp-lg`, `data-clamp-portrait`), a reduced long-title scale in quadrant, and metadata priority so full titles/artists/mediums fit.
+  - `portrait_narrow_title_bar_truncated` — narrow OG portrait `half_vertical` and `quadrant` use short museum labels (`The Met`, `CMA`, `V&A`) in the title bar.
+  - `gallery_split_sparse_placard_gap` — empty details blocks/dividers are no longer rendered and sparse placard content centers vertically.
+  - `portrait_half_vertical_image_gap` — gallery_split artwork and placard center as a cohesive group; minimalist portrait half-vertical fills the tall slot with a cover crop.
+  - `portrait_full_artwork_gap` — gallery_split portrait full centers artwork and placard as a compact group with no large gap above the card.
+  - `dense_portrait_title_clamp` — museum_placard title clamp in portrait compact views now allows the full title.
 
-### Known test-matrix observations
+### Known observations
 
+- Frame `.title_bar` text/height is controlled by Framework 3.4 and remains at its default size; the plugin scales its own content with framework classes only.
 - `og_bwry` screenshots are pixel-identical to `og_png` in the current 160-image matrix (the templates use grayscale-only classes and the scenario matrix does not visibly exercise chromatic output). Color-specific checks still come from the publishable recipe suite and `npm run build:color`.
 - The `empty` scenario clears only `imageUrl` and `title`, so the title bar retains the merged sample museum name and date from `assets/demo/sample-data.json`.
-
----
 
 ## 5. Prompt template for an AI reviewer
 

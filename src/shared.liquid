@@ -41,16 +41,41 @@
 {% assign artwork_image_url = imageUrl | strip %}
 {% assign artwork_source = source | downcase | strip %}
 
+{% assign has_curatorial_details = false %}
+{% if artwork_medium != blank or artwork_culture != blank or artwork_department != blank %}
+  {% assign has_curatorial_details = true %}
+{% endif %}
+
+{% assign artwork_orientation = image.orientation | downcase | strip %}
+{% if artwork_orientation == blank %}
+  {% assign artwork_orientation = "landscape" %}
+{% endif %}
+
+{% assign is_frame = false %}
+{% if trmnl.device.model == "frame" or trmnl.device.width >= 2560 %}
+  {% assign is_frame = true %}
+{% endif %}
+
+{% assign narrow_title_bar = false %}
+{% if trmnl.device.orientation == "portrait" and trmnl.device.width <= 800 %}
+  {% assign narrow_title_bar = true %}
+{% endif %}
+
 {% if artwork_source == "met" %}
   {% assign museum_badge = "THE MET" %}
+  {% assign short_museum = "The Met" %}
 {% elsif artwork_source == "cma" %}
   {% assign museum_badge = "CMA" %}
+  {% assign short_museum = "CMA" %}
 {% elsif artwork_source == "vam" %}
   {% assign museum_badge = "V&A" %}
+  {% assign short_museum = "V&A" %}
 {% elsif artwork_source != blank %}
   {% assign museum_badge = artwork_source | upcase %}
+  {% assign short_museum = artwork_museum %}
 {% else %}
   {% assign museum_badge = "GALLERY" %}
+  {% assign short_museum = artwork_museum %}
 {% endif %}
 
 {% if artwork_image_url != blank and artwork_title != blank %}
@@ -69,6 +94,19 @@
 {% else %}
   {% assign full_title_size = "title--large lg:title--xlarge" %}
   {% assign compact_title_size = "title--base lg:title--large" %}
+{% endif %}
+{% if title_len > 75 %}
+  {% assign quadrant_title_size = "title--small" %}
+{% else %}
+  {% assign quadrant_title_size = "title--small lg:title--base" %}
+{% endif %}
+{% if is_frame %}
+  {% if title_len > 40 %}
+    {% assign frame_full_title_size = "text--xxxlarge" %}
+  {% else %}
+    {% assign frame_full_title_size = "text--mega" %}
+  {% endif %}
+  {% assign frame_compact_title_size = "text--xxxlarge" %}
 {% endif %}
 
 {% assign instance_caption = artwork_date %}
@@ -98,32 +136,32 @@
 
 {% template empty_state %}
 {% if size == 'full' %}
-<div class="flex flex--col flex--center gap--medium h--full w--full text--center p--4">
-  <span class="label label--large label--inverted">DAILY ARTWORK</span>
-  <span class="title title--large lg:title--xlarge">Gallery Unavailable</span>
-  <span class="description lg:description--large text--gray-30 1bit:text--black" data-clamp="3">
+<div class="flex flex--col flex--center {% if is_frame %}gap--xlarge p--10{% else %}gap--medium p--4{% endif %} h--full w--full text--center">
+  <span class="label {% if is_frame %}label--xxlarge{% else %}label--large{% endif %} label--inverted">DAILY ARTWORK</span>
+  <span class="{% if is_frame %}text--mega{% else %}title title--large lg:title--xlarge{% endif %}">Gallery Unavailable</span>
+  <span class="description {% if is_frame %}description--xxlarge{% else %}lg:description--large{% endif %} text--gray-30 1bit:text--black" data-clamp="3">
     Unable to load today's artwork from the museum archive. The display will retry on the next refresh.
   </span>
 </div>
 {% elsif size == 'half_horizontal' %}
-<div class="flex flex--row flex--center gap--medium h--full w--full px--4">
-  <span class="label label--inverted">DAILY ARTWORK</span>
-  <div class="flex flex--col gap--xsmall w--min-0">
-    <span class="title title--base">Gallery Unavailable</span>
-    <span class="label label--small text--gray-30 1bit:text--black">Retrying on next refresh</span>
+<div class="flex flex--row flex--center {% if is_frame %}gap--xlarge px--8{% else %}gap--medium px--4{% endif %} h--full w--full">
+  <span class="label {% if is_frame %}label--xlarge{% endif %} label--inverted">DAILY ARTWORK</span>
+  <div class="flex flex--col {% if is_frame %}gap--small{% else %}gap--xsmall{% endif %} w--min-0">
+    <span class="{% if is_frame %}text--xxxlarge{% else %}title title--base{% endif %}">Gallery Unavailable</span>
+    <span class="label {% if is_frame %}label--large{% else %}label--small{% endif %} text--gray-30 1bit:text--black">Retrying on next refresh</span>
   </div>
 </div>
 {% elsif size == 'half_vertical' %}
-<div class="flex flex--col flex--center gap--small h--full w--full text--center p--3">
-  <span class="label label--inverted">DAILY ARTWORK</span>
-  <span class="title title--base">Gallery Unavailable</span>
-  <span class="description text--gray-30 1bit:text--black" data-clamp="3">Unable to load today's piece. Retrying on next refresh.</span>
+<div class="flex flex--col flex--center {% if is_frame %}gap--xlarge p--8{% else %}gap--small p--3{% endif %} h--full w--full text--center">
+  <span class="label {% if is_frame %}label--xlarge{% endif %} label--inverted">DAILY ARTWORK</span>
+  <span class="{% if is_frame %}text--xxxlarge{% else %}title title--base{% endif %}">Gallery Unavailable</span>
+  <span class="description {% if is_frame %}description--xxlarge{% endif %} text--gray-30 1bit:text--black" data-clamp="3">Unable to load today's piece. Retrying on next refresh.</span>
 </div>
 {% else %}
-<div class="flex flex--col flex--center gap--xsmall h--full w--full text--center p--2">
-  <span class="label label--small label--inverted">GALLERY</span>
-  <span class="title title--small">Unavailable</span>
-  <span class="label label--small text--gray-30 1bit:text--black">Retrying soon</span>
+<div class="flex flex--col flex--center {% if is_frame %}gap--small p--4{% else %}gap--xsmall p--2{% endif %} h--full w--full text--center">
+  <span class="label {% if is_frame %}label--xlarge{% else %}label--small{% endif %} label--inverted">GALLERY</span>
+  <span class="{% if is_frame %}text--xxxlarge{% else %}title title--small{% endif %}">Unavailable</span>
+  <span class="label {% if is_frame %}label--large{% else %}label--small{% endif %} text--gray-30 1bit:text--black">Retrying soon</span>
 </div>
 {% endif %}
 {% endtemplate %}

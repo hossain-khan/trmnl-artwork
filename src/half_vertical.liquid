@@ -7,54 +7,63 @@
 <div class="layout layout--col h--full w--full gap--none">
   {% if has_artwork %}
     {% if layout_style == 'minimalist' %}
+      {% assign minimalist_fit_class = img_fit_class %}
+      {% if trmnl.device.orientation == 'portrait' %}
+        {% assign minimalist_fit_class = "image--cover" %}
+      {% endif %}
       <div class="relative h--full w--full w--min-0 flex flex--center">
-        <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
+        <img class="image image-dither {{ minimalist_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         {% if show_details %}
-        <div class="absolute bottom--2 left--2 z--2 px--2 py--1 w--max-60 bg--canvas outline rounded flex flex--col gap--none">
-          <span class="label label--small" data-clamp="1">{{ artwork_title }}</span>
-          <span class="label label--small text--gray-30 1bit:text--black" data-clamp="1">{{ artwork_artist }}</span>
+        <div class="absolute bottom--2 left--2 z--2 {% if is_frame %}px--6 py--4 gap--small{% else %}px--2 py--1 gap--none{% endif %} w--max-60 bg--canvas outline rounded flex flex--col">
+          <span class="label {% if is_frame %}label--xxlarge{% else %}label--small{% endif %}" data-clamp="1">{{ artwork_title }}</span>
+          <span class="label {% if is_frame %}label--xlarge{% else %}label--small{% endif %} text--gray-30 1bit:text--black" data-clamp="1">{{ artwork_artist }}</span>
         </div>
         {% endif %}
       </div>
 
     {% elsif layout_style == 'museum_placard' %}
-      <div class="flex flex--col gap--small h--full w--full w--min-0">
+      <div class="flex flex--col {% if is_frame %}gap--medium{% else %}gap--small{% endif %} h--full w--full w--min-0">
         <div class="grow h--[0px] w--full w--min-0 flex flex--center">
           <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         </div>
-        <div class="no-shrink w--full w--min-0 flex flex--col flex--left text--left gap--xsmall p--2 outline rounded bg--canvas">
-          <span class="title {{ compact_title_size }} text--left" data-clamp="2">{{ artwork_title }}</span>
-          <span class="label label--small lg:label--base text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}{% if artwork_date != blank %} · {{ artwork_date }}{% endif %}</span>
+        <div class="no-shrink w--full w--min-0 flex flex--col flex--left text--left {% if is_frame %}gap--medium p--8{% else %}gap--xsmall p--2{% endif %} outline rounded bg--canvas">
+          <span class="{% if is_frame %}{{ frame_compact_title_size }}{% else %}title {{ compact_title_size }}{% endif %} text--left" data-clamp="4" data-clamp-portrait="6">{{ artwork_title }}</span>
+          <span class="label {% if is_frame %}label--xxlarge{% else %}label--small lg:label--base{% endif %} text--gray-20 1bit:text--black text--left" data-clamp="1" data-clamp-portrait="2">{{ artwork_artist }}{% if artwork_date != blank %} · {{ artwork_date }}{% endif %}</span>
           {% if show_details and artwork_medium != blank %}
-          <span class="label label--small text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_medium }}</span>
+          <span class="label {% if is_frame %}label--xlarge{% else %}label--small{% endif %} text--gray-30 1bit:text--black text--left" data-clamp="1" data-clamp-portrait="2">{{ artwork_medium }}</span>
           {% endif %}
         </div>
       </div>
 
     {% else %}
-      <div class="flex flex--col gap--small h--full w--full w--min-0">
-        <div class="grow h--[0px] w--full w--min-0 flex flex--center">
-          <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
+      <div class="flex flex--col {% if is_frame %}gap--medium{% else %}gap--small{% endif %} h--full w--full w--min-0 {% if trmnl.device.orientation == 'portrait' %}flex--center{% endif %}">
+        <div class="{% if trmnl.device.orientation == 'portrait' %}w--full w--min-0 flex flex--center{% else %}grow h--[0px] w--full w--min-0 flex flex--center{% endif %}">
+          <img class="image image-dither {{ img_fit_class }} w--full {% if trmnl.device.orientation == 'portrait' %}h--auto portrait:h--auto{% else %}h--full{% endif %} rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         </div>
-        <div class="no-shrink w--full w--min-0 flex flex--col flex--left text--left gap--xsmall p--2 outline rounded bg--canvas">
+        <div class="no-shrink w--full w--min-0 flex flex--col flex--left text--left {% if is_frame %}gap--medium p--8{% else %}gap--xsmall p--2{% endif %} outline rounded bg--canvas">
           <div class="flex flex--row flex--between flex--center-y gap--xsmall w--full">
-            <span class="label label--small label--inverted">{{ museum_badge }}</span>
+            <span class="label {% if is_frame %}label--large{% else %}label--small{% endif %} label--inverted">{{ museum_badge }}</span>
             {% if artwork_date != blank %}
-            <span class="label label--small text--gray-20 1bit:text--black" data-clamp="1">{{ artwork_date }}</span>
+            <span class="label {% if is_frame %}label--large{% else %}label--small{% endif %} text--gray-20 1bit:text--black" data-clamp="1">{{ artwork_date }}</span>
             {% endif %}
           </div>
-          <span class="title {{ compact_title_size }} text--left" data-clamp="2">{{ artwork_title }}</span>
-          <span class="label label--small lg:label--base text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}</span>
+          <span class="{% if is_frame %}{{ frame_compact_title_size }}{% else %}title {{ compact_title_size }}{% endif %} text--left" data-clamp="4" data-clamp-portrait="6">{{ artwork_title }}</span>
+          <span class="label {% if is_frame %}label--xxlarge{% else %}label--small lg:label--base{% endif %} text--gray-20 1bit:text--black text--left" data-clamp="1" data-clamp-portrait="2">{{ artwork_artist }}</span>
           {% if show_details and artwork_medium != blank %}
           <div class="border--h-60 w--full"></div>
-          <span class="label label--small text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_medium }}</span>
+          <span class="label {% if is_frame %}label--xlarge{% else %}label--small{% endif %} text--gray-30 1bit:text--black text--left" data-clamp="1" data-clamp-portrait="2">{{ artwork_medium }}</span>
           {% endif %}
         </div>
       </div>
     {% endif %}
   {% else %}
-    {% render "empty_state", size: "half_vertical" %}
+    {% render "empty_state", size: "half_vertical", is_frame: is_frame %}
   {% endif %}
 </div>
 
-{% render "museum_title_bar", show_title_bar: show_title_bar, icon: plugin_icon_data_uri, museum: artwork_museum, caption: instance_caption %}
+{% if narrow_title_bar %}
+  {% assign title_bar_museum = short_museum %}
+{% else %}
+  {% assign title_bar_museum = artwork_museum %}
+{% endif %}
+{% render "museum_title_bar", show_title_bar: show_title_bar, icon: plugin_icon_data_uri, museum: title_bar_museum, caption: instance_caption %}

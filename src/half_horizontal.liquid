@@ -10,30 +10,30 @@
       <div class="relative h--full w--full w--min-0 flex flex--center">
         <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         {% if show_details %}
-        <div class="absolute bottom--2 left--2 z--2 px--2 py--1 w--max-60 bg--canvas outline rounded flex flex--col gap--none">
-          <span class="label label--small" data-clamp="1">{{ artwork_title }}</span>
-          <span class="label label--small text--gray-30 1bit:text--black" data-clamp="1">{{ artwork_artist }}</span>
+        <div class="absolute bottom--2 left--2 z--2 {% if is_frame %}px--6 py--4 gap--small{% else %}px--2 py--1 gap--none{% endif %} w--max-60 bg--canvas outline rounded flex flex--col">
+          <span class="label {% if is_frame %}label--xxlarge{% else %}label--small{% endif %}" data-clamp="1">{{ artwork_title }}</span>
+          <span class="label {% if is_frame %}label--xlarge{% else %}label--small{% endif %} text--gray-30 1bit:text--black" data-clamp="1">{{ artwork_artist }}</span>
         </div>
         {% endif %}
       </div>
 
     {% elsif layout_style == 'museum_placard' %}
-      <div class="grid grid--cols-12 gap--small h--full w--full w--min-0">
+      <div class="grid grid--cols-12 {% if is_frame %}gap--medium{% else %}gap--small{% endif %} h--full w--full w--min-0">
         <div class="col--span-7 h--full w--full w--min-0 flex flex--center">
           <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         </div>
-        <div class="col--span-5 h--full w--full w--min-0 flex flex--col flex--between flex--left text--left p--2 outline rounded bg--canvas">
-          <div class="flex flex--col flex--left text--left gap--xsmall w--full w--min-0">
-            <span class="title {{ compact_title_size }} text--left" data-clamp="2" data-clamp-lg="3">{{ artwork_title }}</span>
-            <span class="label label--small lg:label--large text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}</span>
+        <div class="col--span-5 h--full w--full w--min-0 flex flex--col flex--between flex--left text--left {% if is_frame %}p--8{% else %}p--2{% endif %} outline rounded bg--canvas">
+          <div class="flex flex--col flex--left text--left {% if is_frame %}gap--small{% else %}gap--xsmall{% endif %} w--full w--min-0">
+            <span class="{% if is_frame %}{{ frame_compact_title_size }}{% else %}title {{ compact_title_size }}{% endif %} text--left" data-clamp="2" data-clamp-lg="3" data-clamp-portrait="3">{{ artwork_title }}</span>
+            <span class="label {% if is_frame %}label--xxlarge{% else %}label--small lg:label--large{% endif %} text--gray-20 1bit:text--black text--left" data-clamp="1" data-clamp-portrait="2">{{ artwork_artist }}</span>
             {% if show_details and artwork_medium != blank %}
-            <span class="hidden lg:visible label label--base text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_medium }}</span>
+            <span class="hidden lg:visible label {% if is_frame %}label--xlarge{% else %}label--base{% endif %} text--gray-30 1bit:text--black text--left" data-clamp="1" data-clamp-portrait="2">{{ artwork_medium }}</span>
             {% endif %}
           </div>
           <div class="flex flex--row flex--between flex--center-y gap--xsmall w--full">
-            <span class="label label--small label--inverted">{{ museum_badge }}</span>
+            <span class="label {% if is_frame %}label--large{% else %}label--small{% endif %} label--inverted">{{ museum_badge }}</span>
             {% if artwork_date != blank %}
-            <span class="label label--small text--gray-20 1bit:text--black" data-clamp="1">{{ artwork_date }}</span>
+            <span class="label {% if is_frame %}label--large{% else %}label--small{% endif %} text--gray-20 1bit:text--black" data-clamp="1">{{ artwork_date }}</span>
             {% endif %}
           </div>
         </div>
@@ -44,26 +44,26 @@
         <div class="col--span-5 h--full w--full w--min-0 flex flex--center">
           <img class="image image-dither {{ img_fit_class }} w--full h--full rounded" src="{{ artwork_image_url }}" alt="{{ artwork_title }}">
         </div>
-        <div class="col--span-7 h--full w--full w--min-0 flex flex--col flex--between flex--left text--left p--2 outline rounded bg--canvas">
-          <div class="flex flex--col flex--left text--left gap--xsmall w--full w--min-0">
+        <div class="col--span-7 h--full w--full w--min-0 flex flex--col {% if show_details and has_curatorial_details %}flex--between{% else %}flex--center{% endif %} flex--left text--left {% if is_frame %}p--8{% else %}p--2{% endif %} outline rounded bg--canvas">
+          <div class="flex flex--col flex--left text--left {% if is_frame %}gap--small{% else %}gap--xsmall{% endif %} w--full w--min-0">
             <div class="flex flex--row flex--between flex--center-y gap--xsmall w--full">
-              <span class="label label--small label--inverted">{{ museum_badge }}</span>
+              <span class="label {% if is_frame %}label--large{% else %}label--small{% endif %} label--inverted">{{ museum_badge }}</span>
               {% if artwork_date != blank %}
-              <span class="label label--small text--gray-20 1bit:text--black" data-clamp="1">{{ artwork_date }}</span>
+              <span class="label {% if is_frame %}label--large{% else %}label--small{% endif %} text--gray-20 1bit:text--black" data-clamp="1">{{ artwork_date }}</span>
               {% endif %}
             </div>
-            <span class="title {{ compact_title_size }} text--left" data-clamp="2" data-clamp-lg="3">{{ artwork_title }}</span>
-            <span class="label label--small lg:label--large text--gray-20 1bit:text--black text--left" data-clamp="1">{{ artwork_artist }}</span>
+            <span class="{% if is_frame %}{{ frame_compact_title_size }}{% else %}title {{ compact_title_size }}{% endif %} text--left" data-clamp="3" data-clamp-lg="4" data-clamp-portrait="5">{{ artwork_title }}</span>
+            <span class="label {% if is_frame %}label--xxlarge{% else %}label--small lg:label--large{% endif %} text--gray-20 1bit:text--black text--left" data-clamp="1" data-clamp-portrait="2">{{ artwork_artist }}</span>
           </div>
-          {% if show_details %}
-          <div class="flex flex--col flex--left text--left gap--none w--full w--min-0">
+          {% if show_details and has_curatorial_details %}
+          <div class="flex flex--col flex--left text--left {% if is_frame %}gap--small{% else %}gap--none{% endif %} w--full w--min-0">
             {% if artwork_medium != blank %}
-            <span class="label label--small lg:label--base text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_medium }}</span>
+            <span class="label {% if is_frame %}label--xlarge{% else %}label--small lg:label--base{% endif %} text--gray-30 1bit:text--black text--left" data-clamp="1" data-clamp-portrait="2">{{ artwork_medium }}</span>
             {% endif %}
             {% if artwork_culture != blank %}
-            <span class="hidden lg:visible label label--small text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_culture }}</span>
+            <span class="hidden lg:visible label {% if is_frame %}label--large{% else %}label--small{% endif %} text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_culture }}</span>
             {% elsif artwork_department != blank %}
-            <span class="hidden lg:visible label label--small text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_department }}</span>
+            <span class="hidden lg:visible label {% if is_frame %}label--large{% else %}label--small{% endif %} text--gray-30 1bit:text--black text--left" data-clamp="1">{{ artwork_department }}</span>
             {% endif %}
           </div>
           {% endif %}
@@ -71,7 +71,7 @@
       </div>
     {% endif %}
   {% else %}
-    {% render "empty_state", size: "half_horizontal" %}
+    {% render "empty_state", size: "half_horizontal", is_frame: is_frame %}
   {% endif %}
 </div>
 
